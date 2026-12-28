@@ -1,0 +1,1974 @@
+{
+  "experiment": "CSE v2 Set_C_Full versus Set_C_Full plus TDA Betti features",
+  "config_hash": "0a09396826327568",
+  "settings": {
+    "window_observations": 60,
+    "embedding_dimension": 2,
+    "delay": 1,
+    "betti_grid_bins": 32,
+    "distance_quantile": 0.995,
+    "grid_fit_stride": 63,
+    "n_jobs": 4,
+    "stability_epsilon": 0.0001,
+    "stability_sample_windows": 40,
+    "nystroem_components": 128,
+    "primary_horizon": 5,
+    "bootstrap_replicates": 1000,
+    "bootstrap_block_sessions": 20
+  },
+  "models": {
+    "LinearRegression": {
+      "imputer": "median",
+      "scaler": "StandardScaler",
+      "estimator": "sklearn LinearRegression"
+    },
+    "SVR_RBF_Nystroem": {
+      "imputer": "median",
+      "scaler": "StandardScaler",
+      "nystroem_kernel": "rbf",
+      "nystroem_components": 128,
+      "linear_svr": {
+        "C": 1.0,
+        "epsilon": 0.01,
+        "max_iter": 5000
+      },
+      "random_state": 42
+    },
+    "RandomForest": {
+      "imputer": "median",
+      "n_estimators": 120,
+      "max_depth": 8,
+      "min_samples_leaf": 50,
+      "max_features": 0.5,
+      "random_state": 42,
+      "n_jobs": 4
+    },
+    "XGBoost": {
+      "imputer": "median",
+      "n_estimators": 120,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 10,
+      "reg_lambda": 10.0,
+      "objective": "reg:squarederror",
+      "tree_method": "hist",
+      "device": "cpu",
+      "random_state": 42,
+      "n_jobs": 4
+    }
+  },
+  "feature_sets": {
+    "base": "Set_C_Full",
+    "base_feature_count": 73,
+    "augmented": "Set_C_Full_Plus_TDA",
+    "tda_feature_count": 32,
+    "augmented_feature_count": 105
+  },
+  "source_stock_observations": 85311,
+  "pretest_panel_rows": 82486,
+  "folds": [
+    {
+      "fold_id": 1,
+      "regime": "2014-2015 Pre-election & Presidential/Parliamentary Transition",
+      "train_end": "2013-11-28",
+      "validation_start": "2014-01-02",
+      "validation_end": "2015-12-31",
+      "purge_gap_sessions": 22,
+      "n_training_targets_before_continuity_filter": 34869,
+      "n_validation_targets_before_continuity_filter": 9093,
+      "n_train_common_rows": 20944,
+      "n_validation_common_rows": 7291,
+      "tda_valid_train_rows": 20944,
+      "tda_valid_validation_rows": 7291,
+      "filtration_grid_max": 0.19497950057884963,
+      "test_partition_used": false
+    },
+    {
+      "fold_id": 2,
+      "regime": "2016-2017 IMF EFF & Fiscal Consolidation",
+      "train_end": "2015-11-30",
+      "validation_start": "2016-01-04",
+      "validation_end": "2017-12-29",
+      "purge_gap_sessions": 22,
+      "n_training_targets_before_continuity_filter": 43941,
+      "n_validation_targets_before_continuity_filter": 9044,
+      "n_train_common_rows": 28238,
+      "n_validation_common_rows": 6597,
+      "tda_valid_train_rows": 28238,
+      "tda_valid_validation_rows": 6597,
+      "filtration_grid_max": 0.18379887049943514,
+      "test_partition_used": false
+    },
+    {
+      "fold_id": 3,
+      "regime": "2018 Constitutional Crisis & 2019 Elections",
+      "train_end": "2017-11-28",
+      "validation_start": "2018-01-02",
+      "validation_end": "2019-12-31",
+      "purge_gap_sessions": 22,
+      "n_training_targets_before_continuity_filter": 53015,
+      "n_validation_targets_before_continuity_filter": 9270,
+      "n_train_common_rows": 34845,
+      "n_validation_common_rows": 6541,
+      "tda_valid_train_rows": 34845,
+      "tda_valid_validation_rows": 6541,
+      "filtration_grid_max": 0.1733860536470434,
+      "test_partition_used": false
+    },
+    {
+      "fold_id": 4,
+      "regime": "2020-2021 COVID-19 Closure & Retail Liquidity Rally",
+      "train_end": "2019-11-28",
+      "validation_start": "2020-01-02",
+      "validation_end": "2021-12-31",
+      "purge_gap_sessions": 22,
+      "n_training_targets_before_continuity_filter": 62247,
+      "n_validation_targets_before_continuity_filter": 8940,
+      "n_train_common_rows": 41320,
+      "n_validation_common_rows": 8524,
+      "tda_valid_train_rows": 41320,
+      "tda_valid_validation_rows": 8524,
+      "filtration_grid_max": 0.1679762831704047,
+      "test_partition_used": false
+    },
+    {
+      "fold_id": 5,
+      "regime": "2022 Crisis Stress & 2023 Recovery",
+      "train_end": "2021-12-02",
+      "validation_start": "2022-01-03",
+      "validation_end": "2023-12-29",
+      "purge_gap_sessions": 22,
+      "n_training_targets_before_continuity_filter": 71185,
+      "n_validation_targets_before_continuity_filter": 9110,
+      "n_train_common_rows": 49792,
+      "n_validation_common_rows": 8394,
+      "tda_valid_train_rows": 49792,
+      "tda_valid_validation_rows": 8394,
+      "filtration_grid_max": 0.1811745116498647,
+      "test_partition_used": false
+    }
+  ],
+  "pooled_validation_comparisons": [
+    {
+      "scope": "all_validation_folds",
+      "model": "LinearRegression",
+      "fold_id": null,
+      "regime": null,
+      "n_validation": 37347,
+      "n_origin_dates": 2364,
+      "base_metrics": {
+        "mae": 0.03644537671821816,
+        "rmse": 0.05640180310680939,
+        "oos_r2_vs_train_mean": -0.048686551977129566,
+        "directional_accuracy_pct": 52.05505127587222
+      },
+      "tda_metrics": {
+        "mae": 0.03685870352222962,
+        "rmse": 0.05789115159451311,
+        "oos_r2_vs_train_mean": -0.10480110546226573,
+        "directional_accuracy_pct": 51.535598575521455
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": 0.00041332680401146016,
+        "rmse": 0.0014893484877037191,
+        "oos_r2": -0.056114553485136165,
+        "directional_accuracy_pct": -0.5194527003507687
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -2.320475349687587e-05,
+          0.0009475668488950349
+        ],
+        "rmse_delta": [
+          7.26599123513444e-05,
+          0.0033742989424545176
+        ],
+        "oos_r2_delta": [
+          -0.13634589252527807,
+          -0.00262782291436813
+        ],
+        "directional_accuracy_delta_pct": [
+          -0.9843853294810809,
+          -0.050928333737128115
+        ]
+      }
+    },
+    {
+      "scope": "all_validation_folds",
+      "model": "SVR_RBF_Nystroem",
+      "fold_id": null,
+      "regime": null,
+      "n_validation": 37347,
+      "n_origin_dates": 2364,
+      "base_metrics": {
+        "mae": 0.034711556259844976,
+        "rmse": 0.055358265332467065,
+        "oos_r2_vs_train_mean": -0.0102402514885922,
+        "directional_accuracy_pct": 51.69089886737891
+      },
+      "tda_metrics": {
+        "mae": 0.03498575694638569,
+        "rmse": 0.05553866648020317,
+        "oos_r2_vs_train_mean": -0.016835308427752826,
+        "directional_accuracy_pct": 51.447238064637055
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": 0.0002742006865407154,
+        "rmse": 0.00018040114773610477,
+        "oos_r2": -0.006595056939160626,
+        "directional_accuracy_pct": -0.2436608027418572
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          0.00016923659206700417,
+          0.00038093724648323495
+        ],
+        "rmse_delta": [
+          6.072820410232219e-05,
+          0.0003179695264782029
+        ],
+        "oos_r2_delta": [
+          -0.011943678593000604,
+          -0.0022663282281252532
+        ],
+        "directional_accuracy_delta_pct": [
+          -1.0073276031639098,
+          0.3886738183157517
+        ]
+      }
+    },
+    {
+      "scope": "all_validation_folds",
+      "model": "RandomForest",
+      "fold_id": null,
+      "regime": null,
+      "n_validation": 37347,
+      "n_origin_dates": 2364,
+      "base_metrics": {
+        "mae": 0.03513058170457018,
+        "rmse": 0.05549505070716561,
+        "oos_r2_vs_train_mean": -0.015238847933257693,
+        "directional_accuracy_pct": 50.678769379066594
+      },
+      "tda_metrics": {
+        "mae": 0.03504563579107073,
+        "rmse": 0.05542124308202196,
+        "oos_r2_vs_train_mean": -0.01254013740411053,
+        "directional_accuracy_pct": 48.949045438723324
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": -8.494591349945263e-05,
+        "rmse": -7.38076251436473e-05,
+        "oos_r2": 0.0026987105291471636,
+        "directional_accuracy_pct": -1.7297239403432698
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.0002394000178777613,
+          5.55115916469263e-05
+        ],
+        "rmse_delta": [
+          -0.0002821521491062406,
+          9.468920990566115e-05
+        ],
+        "oos_r2_delta": [
+          -0.003447325691257738,
+          0.010319546716413504
+        ],
+        "directional_accuracy_delta_pct": [
+          -2.6433418838748572,
+          -0.8617700291530075
+        ]
+      }
+    },
+    {
+      "scope": "all_validation_folds",
+      "model": "XGBoost",
+      "fold_id": null,
+      "regime": null,
+      "n_validation": 37347,
+      "n_origin_dates": 2364,
+      "base_metrics": {
+        "mae": 0.035094617697478486,
+        "rmse": 0.055707381191031254,
+        "oos_r2_vs_train_mean": -0.02302255273552345,
+        "directional_accuracy_pct": 49.84871609500094
+      },
+      "tda_metrics": {
+        "mae": 0.034885148590803765,
+        "rmse": 0.055777401886476376,
+        "oos_r2_vs_train_mean": -0.025595919783505172,
+        "directional_accuracy_pct": 49.73090208048839
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": -0.00020946910667472146,
+        "rmse": 7.002069544512213e-05,
+        "oos_r2": -0.0025733670479817228,
+        "directional_accuracy_pct": -0.1178140145125468
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.0003464481641883944,
+          -6.812466941418462e-05
+        ],
+        "rmse_delta": [
+          -0.00017090774316600634,
+          0.000302079267380147
+        ],
+        "oos_r2_delta": [
+          -0.010729149837616159,
+          0.006593849000828973
+        ],
+        "directional_accuracy_delta_pct": [
+          -0.7329264409953127,
+          0.43530735108087415
+        ]
+      }
+    }
+  ],
+  "fold_and_regime_comparisons": [
+    {
+      "scope": "fold_1",
+      "model": "LinearRegression",
+      "fold_id": 1,
+      "regime": "2014-2015 Pre-election & Presidential/Parliamentary Transition",
+      "n_validation": 7291,
+      "n_origin_dates": 480,
+      "base_metrics": {
+        "mae": 0.03455047672720324,
+        "rmse": 0.04589252462582344,
+        "oos_r2_vs_train_mean": -0.4457778508828203,
+        "directional_accuracy_pct": 49.883417912494856
+      },
+      "tda_metrics": {
+        "mae": 0.03336084505232353,
+        "rmse": 0.04470658813106006,
+        "oos_r2_vs_train_mean": -0.3720208844383903,
+        "directional_accuracy_pct": 49.732546975723494
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": -0.0011896316748797112,
+        "rmse": -0.0011859364947633816,
+        "oos_r2": 0.07375696644442997,
+        "directional_accuracy_pct": -0.1508709367713621
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.001682879526578194,
+          -0.0007505582970979278
+        ],
+        "rmse_delta": [
+          -0.0016423740008842413,
+          -0.000744709683743049
+        ],
+        "oos_r2_delta": [
+          0.04023704051551432,
+          0.1200405410700223
+        ],
+        "directional_accuracy_delta_pct": [
+          -0.7430074399597066,
+          0.36516869593826423
+        ]
+      }
+    },
+    {
+      "scope": "fold_2",
+      "model": "LinearRegression",
+      "fold_id": 2,
+      "regime": "2016-2017 IMF EFF & Fiscal Consolidation",
+      "n_validation": 6597,
+      "n_origin_dates": 481,
+      "base_metrics": {
+        "mae": 0.022312542705564615,
+        "rmse": 0.03115246004117309,
+        "oos_r2_vs_train_mean": -0.049068442623974695,
+        "directional_accuracy_pct": 54.19129907533728
+      },
+      "tda_metrics": {
+        "mae": 0.022448282150665827,
+        "rmse": 0.031237115144077357,
+        "oos_r2_vs_train_mean": -0.05477776147953395,
+        "directional_accuracy_pct": 52.97862664847658
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": 0.00013573944510121214,
+        "rmse": 8.465510290426789e-05,
+        "oos_r2": -0.005709318855559253,
+        "directional_accuracy_pct": -1.2126724268606992
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          2.6570105077173214e-05,
+          0.00025205772822313016
+        ],
+        "rmse_delta": [
+          -3.731075708884711e-05,
+          0.0002077429761923023
+        ],
+        "oos_r2_delta": [
+          -0.015187979276032805,
+          0.002313347824123461
+        ],
+        "directional_accuracy_delta_pct": [
+          -2.4468546185204265,
+          0.07589441824717225
+        ]
+      }
+    },
+    {
+      "scope": "fold_3",
+      "model": "LinearRegression",
+      "fold_id": 3,
+      "regime": "2018 Constitutional Crisis & 2019 Elections",
+      "n_validation": 6541,
+      "n_origin_dates": 481,
+      "base_metrics": {
+        "mae": 0.027886856042773255,
+        "rmse": 0.040893131851123476,
+        "oos_r2_vs_train_mean": -0.03974730753429223,
+        "directional_accuracy_pct": 51.765785048157774
+      },
+      "tda_metrics": {
+        "mae": 0.02819698188253158,
+        "rmse": 0.04104210252618751,
+        "oos_r2_vs_train_mean": -0.04733655204090259,
+        "directional_accuracy_pct": 49.99235590888244
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": 0.0003101258397583233,
+        "rmse": 0.00014897067506403072,
+        "oos_r2": -0.00758924450661036,
+        "directional_accuracy_pct": -1.7734291392753363
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          0.00011743911222692568,
+          0.0004849042681745211
+        ],
+        "rmse_delta": [
+          -0.00024634572676442715,
+          0.00047101551009769474
+        ],
+        "oos_r2_delta": [
+          -0.02424996256748842,
+          0.0118928612171526
+        ],
+        "directional_accuracy_delta_pct": [
+          -2.97318556632126,
+          -0.6942010379306599
+        ]
+      }
+    },
+    {
+      "scope": "fold_4",
+      "model": "LinearRegression",
+      "fold_id": 4,
+      "regime": "2020-2021 COVID-19 Closure & Retail Liquidity Rally",
+      "n_validation": 8524,
+      "n_origin_dates": 449,
+      "base_metrics": {
+        "mae": 0.0445718622338795,
+        "rmse": 0.0716021503780498,
+        "oos_r2_vs_train_mean": -0.015101382339063774,
+        "directional_accuracy_pct": 50.52792116377288
+      },
+      "tda_metrics": {
+        "mae": 0.04676321283800001,
+        "rmse": 0.07700671054733091,
+        "oos_r2_vs_train_mean": -0.17412526398699613,
+        "directional_accuracy_pct": 50.961989676208354
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": 0.0021913506041205053,
+        "rmse": 0.005404560169281106,
+        "oos_r2": -0.15902388164793235,
+        "directional_accuracy_pct": 0.4340685124354735
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          0.0004303943069586,
+          0.004427555455186902
+        ],
+        "rmse_delta": [
+          0.0008191030822355345,
+          0.011903409772933572
+        ],
+        "oos_r2_delta": [
+          -0.4322724894276214,
+          -0.022845606982373978
+        ],
+        "directional_accuracy_delta_pct": [
+          -0.4553141272732331,
+          1.36098581023819
+        ]
+      }
+    },
+    {
+      "scope": "fold_5",
+      "model": "LinearRegression",
+      "fold_id": 5,
+      "regime": "2022 Crisis Stress & 2023 Recovery",
+      "n_validation": 8394,
+      "n_origin_dates": 473,
+      "base_metrics": {
+        "mae": 0.04761539613906076,
+        "rmse": 0.07107980752765959,
+        "oos_r2_vs_train_mean": 0.013643732379154505,
+        "directional_accuracy_pct": 54.038598999285206
+      },
+      "tda_metrics": {
+        "mae": 0.047914066844832626,
+        "rmse": 0.07123032239742794,
+        "oos_r2_vs_train_mean": 0.009461997024257318,
+        "directional_accuracy_pct": 53.75268048606148
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": 0.00029867070577186544,
+        "rmse": 0.00015051486976834505,
+        "oos_r2": -0.004181735354897187,
+        "directional_accuracy_pct": -0.2859185132237272
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.00032532504407095365,
+          0.0011239511074508934
+        ],
+        "rmse_delta": [
+          -0.0009022691238971168,
+          0.0015004085265566249
+        ],
+        "oos_r2_delta": [
+          -0.043668056198411846,
+          0.025281381692590425
+        ],
+        "directional_accuracy_delta_pct": [
+          -1.6482138931812385,
+          0.962519476328272
+        ]
+      }
+    },
+    {
+      "scope": "fold_5_2022",
+      "model": "LinearRegression",
+      "fold_id": 5,
+      "regime": "2022 stress",
+      "n_validation": 4212,
+      "n_origin_dates": 231,
+      "base_metrics": {
+        "mae": 0.05697771522570596,
+        "rmse": 0.08489526689136624,
+        "oos_r2_vs_train_mean": 0.025797412144333842,
+        "directional_accuracy_pct": 53.70370370370371
+      },
+      "tda_metrics": {
+        "mae": 0.05761994716916857,
+        "rmse": 0.08526297378638802,
+        "oos_r2_vs_train_mean": 0.017340008022068143,
+        "directional_accuracy_pct": 52.58784425451092
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": 0.0006422319434626136,
+        "rmse": 0.00036770689502177434,
+        "oos_r2": -0.0084574041222657,
+        "directional_accuracy_pct": -1.11585944919279
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.000509597550289904,
+          0.002266815625894303
+        ],
+        "rmse_delta": [
+          -0.0014738591853685808,
+          0.0027552352300026176
+        ],
+        "oos_r2_delta": [
+          -0.0709045251932596,
+          0.033645519726535386
+        ],
+        "directional_accuracy_delta_pct": [
+          -3.212475664465888,
+          1.0063136955880727
+        ]
+      }
+    },
+    {
+      "scope": "fold_5_2023",
+      "model": "LinearRegression",
+      "fold_id": 5,
+      "regime": "2023 recovery",
+      "n_validation": 4182,
+      "n_origin_dates": 242,
+      "base_metrics": {
+        "mae": 0.03818591550946977,
+        "rmse": 0.05368438858018456,
+        "oos_r2_vs_train_mean": -0.018355015484748938,
+        "directional_accuracy_pct": 54.375896700143464
+      },
+      "tda_metrics": {
+        "mae": 0.038138560406261846,
+        "rmse": 0.05349756645697806,
+        "oos_r2_vs_train_mean": -0.011279580214780704,
+        "directional_accuracy_pct": 54.92587278813965
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": -4.735510320792724e-05,
+        "rmse": -0.00018682212320649677,
+        "oos_r2": 0.007075435269968233,
+        "directional_accuracy_pct": 0.5499760879961855
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.00024880587143423895,
+          0.00015766152659191845
+        ],
+        "rmse_delta": [
+          -0.00040774915088837347,
+          7.6715348027309e-05
+        ],
+        "oos_r2_delta": [
+          -0.003157747481818423,
+          0.014721964407335236
+        ],
+        "directional_accuracy_delta_pct": [
+          -0.7968180607600294,
+          2.005891557267036
+        ]
+      }
+    },
+    {
+      "scope": "fold_1",
+      "model": "SVR_RBF_Nystroem",
+      "fold_id": 1,
+      "regime": "2014-2015 Pre-election & Presidential/Parliamentary Transition",
+      "n_validation": 7291,
+      "n_origin_dates": 480,
+      "base_metrics": {
+        "mae": 0.026635069813252053,
+        "rmse": 0.03893239855167446,
+        "oos_r2_vs_train_mean": -0.04049497961687809,
+        "directional_accuracy_pct": 47.93581127417364
+      },
+      "tda_metrics": {
+        "mae": 0.027056232850348888,
+        "rmse": 0.03925726105976242,
+        "oos_r2_vs_train_mean": -0.05793177146949979,
+        "directional_accuracy_pct": 47.07173227266493
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": 0.0004211630370968347,
+        "rmse": 0.0003248625080879558,
+        "oos_r2": -0.017436791852621703,
+        "directional_accuracy_pct": -0.8640790015087063
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          0.00018458462410067273,
+          0.0006817346657045866
+        ],
+        "rmse_delta": [
+          6.234083769803227e-05,
+          0.0006155734098039221
+        ],
+        "oos_r2_delta": [
+          -0.03452041829735771,
+          -0.003276498250995788
+        ],
+        "directional_accuracy_delta_pct": [
+          -2.7288244704363507,
+          0.7451563824420785
+        ]
+      }
+    },
+    {
+      "scope": "fold_2",
+      "model": "SVR_RBF_Nystroem",
+      "fold_id": 2,
+      "regime": "2016-2017 IMF EFF & Fiscal Consolidation",
+      "n_validation": 6597,
+      "n_origin_dates": 481,
+      "base_metrics": {
+        "mae": 0.02386744028128244,
+        "rmse": 0.03171451771569919,
+        "oos_r2_vs_train_mean": -0.08726485669990258,
+        "directional_accuracy_pct": 43.974533879035924
+      },
+      "tda_metrics": {
+        "mae": 0.024602907740066272,
+        "rmse": 0.032326977364088134,
+        "oos_r2_vs_train_mean": -0.1296640965719158,
+        "directional_accuracy_pct": 44.05032590571472
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": 0.0007354674587838339,
+        "rmse": 0.0006124596483889425,
+        "oos_r2": -0.04239923987201322,
+        "directional_accuracy_pct": 0.0757920266787977
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          0.000452028558839611,
+          0.0010125576341641121
+        ],
+        "rmse_delta": [
+          0.0003155893555559038,
+          0.0009429065640620184
+        ],
+        "oos_r2_delta": [
+          -0.07419800669851624,
+          -0.02042690314668459
+        ],
+        "directional_accuracy_delta_pct": [
+          -0.5914804266973297,
+          0.7880917967352497
+        ]
+      }
+    },
+    {
+      "scope": "fold_3",
+      "model": "SVR_RBF_Nystroem",
+      "fold_id": 3,
+      "regime": "2018 Constitutional Crisis & 2019 Elections",
+      "n_validation": 6541,
+      "n_origin_dates": 481,
+      "base_metrics": {
+        "mae": 0.026830535433346375,
+        "rmse": 0.040035349663075974,
+        "oos_r2_vs_train_mean": 0.0034150814453804967,
+        "directional_accuracy_pct": 58.599602507261885
+      },
+      "tda_metrics": {
+        "mae": 0.026813113423944303,
+        "rmse": 0.03998445934644752,
+        "oos_r2_vs_train_mean": 0.005947058246728365,
+        "directional_accuracy_pct": 59.180553432196916
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": -1.7422009402072447e-05,
+        "rmse": -5.0890316628450505e-05,
+        "oos_r2": 0.0025319768013478683,
+        "directional_accuracy_pct": 0.5809509249350313
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.00017027889861349327,
+          0.00013940839214067122
+        ],
+        "rmse_delta": [
+          -0.00020621009832882936,
+          0.00011160025254697522
+        ],
+        "oos_r2_delta": [
+          -0.005562287930579592,
+          0.009991489695436022
+        ],
+        "directional_accuracy_delta_pct": [
+          -0.8023092657745236,
+          2.1995322093785905
+        ]
+      }
+    },
+    {
+      "scope": "fold_4",
+      "model": "SVR_RBF_Nystroem",
+      "fold_id": 4,
+      "regime": "2020-2021 COVID-19 Closure & Retail Liquidity Rally",
+      "n_validation": 8524,
+      "n_origin_dates": 449,
+      "base_metrics": {
+        "mae": 0.0438477370880263,
+        "rmse": 0.07128227218475808,
+        "oos_r2_vs_train_mean": -0.006051836027565871,
+        "directional_accuracy_pct": 54.27029563585172
+      },
+      "tda_metrics": {
+        "mae": 0.04392374149523451,
+        "rmse": 0.07141570638425389,
+        "oos_r2_vs_train_mean": -0.009821843960066134,
+        "directional_accuracy_pct": 54.35241670577193
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": 7.600440720820917e-05,
+        "rmse": 0.00013343419949581048,
+        "oos_r2": -0.0037700079325002633,
+        "directional_accuracy_pct": 0.08212106992021262
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.0001714466579563761,
+          0.000300228501542238
+        ],
+        "rmse_delta": [
+          -0.00013906987909377,
+          0.00044185148352616577
+        ],
+        "oos_r2_delta": [
+          -0.014148773167996372,
+          0.0037315155501869454
+        ],
+        "directional_accuracy_delta_pct": [
+          -1.0799752552597894,
+          1.2681192581050205
+        ]
+      }
+    },
+    {
+      "scope": "fold_5",
+      "model": "SVR_RBF_Nystroem",
+      "fold_id": 5,
+      "regime": "2022 Crisis Stress & 2023 Recovery",
+      "n_validation": 8394,
+      "n_origin_dates": 473,
+      "base_metrics": {
+        "mae": 0.04711294387473608,
+        "rmse": 0.07154713031232697,
+        "oos_r2_vs_train_mean": 0.0006312595313399116,
+        "directional_accuracy_pct": 53.014057660233505
+      },
+      "tda_metrics": {
+        "mae": 0.04732548739482452,
+        "rmse": 0.0716864824520944,
+        "oos_r2_vs_train_mean": -0.0032654668364775485,
+        "directional_accuracy_pct": 52.08482249225638
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": 0.00021254352008844013,
+        "rmse": 0.0001393521397674291,
+        "oos_r2": -0.00389672636781746,
+        "directional_accuracy_pct": -0.9292351679771258
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -7.654352398926883e-05,
+          0.0004948202763051566
+        ],
+        "rmse_delta": [
+          -0.000173239902046576,
+          0.00041777913487629314
+        ],
+        "oos_r2_delta": [
+          -0.01116647810048922,
+          0.005358647937021386
+        ],
+        "directional_accuracy_delta_pct": [
+          -3.148354953844659,
+          1.4096320722135216
+        ]
+      }
+    },
+    {
+      "scope": "fold_5_2022",
+      "model": "SVR_RBF_Nystroem",
+      "fold_id": 5,
+      "regime": "2022 stress",
+      "n_validation": 4212,
+      "n_origin_dates": 231,
+      "base_metrics": {
+        "mae": 0.056211953399765965,
+        "rmse": 0.08561573522087221,
+        "oos_r2_vs_train_mean": 0.009192001327910426,
+        "directional_accuracy_pct": 52.49287749287749
+      },
+      "tda_metrics": {
+        "mae": 0.056652357529608864,
+        "rmse": 0.0859680794794948,
+        "oos_r2_vs_train_mean": 0.0010200486884316406,
+        "directional_accuracy_pct": 50.522317188983855
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": 0.00044040412984289873,
+        "rmse": 0.0003523442586225861,
+        "oos_r2": -0.008171952639478786,
+        "directional_accuracy_pct": -1.9705603038936346
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          0.00013511107568646996,
+          0.0007237470960460507
+        ],
+        "rmse_delta": [
+          2.438787189582917e-05,
+          0.0006385517843715358
+        ],
+        "oos_r2_delta": [
+          -0.015023128524923922,
+          -0.0005699879921859428
+        ],
+        "directional_accuracy_delta_pct": [
+          -4.674773603640413,
+          0.7051247325781279
+        ]
+      }
+    },
+    {
+      "scope": "fold_5_2023",
+      "model": "SVR_RBF_Nystroem",
+      "fold_id": 5,
+      "regime": "2023 recovery",
+      "n_validation": 4182,
+      "n_origin_dates": 242,
+      "base_metrics": {
+        "mae": 0.03794866168453381,
+        "rmse": 0.05377795380702883,
+        "oos_r2_vs_train_mean": -0.02190784167661386,
+        "directional_accuracy_pct": 53.53897656623625
+      },
+      "tda_metrics": {
+        "mae": 0.037931710013736124,
+        "rmse": 0.05358396269073005,
+        "oos_r2_vs_train_mean": -0.014548562441916602,
+        "directional_accuracy_pct": 53.65853658536586
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": -1.695167079768939e-05,
+        "rmse": -0.00019399111629878063,
+        "oos_r2": 0.007359279234697258,
+        "directional_accuracy_pct": 0.11956001912960801
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.00038536804235780235,
+          0.00038643075870455935
+        ],
+        "rmse_delta": [
+          -0.0005736094950084989,
+          0.00023565949060279893
+        ],
+        "oos_r2_delta": [
+          -0.009452966759573678,
+          0.02031635475142673
+        ],
+        "directional_accuracy_delta_pct": [
+          -3.3176815490491185,
+          3.2274706900511423
+        ]
+      }
+    },
+    {
+      "scope": "fold_1",
+      "model": "RandomForest",
+      "fold_id": 1,
+      "regime": "2014-2015 Pre-election & Presidential/Parliamentary Transition",
+      "n_validation": 7291,
+      "n_origin_dates": 480,
+      "base_metrics": {
+        "mae": 0.025654936806896338,
+        "rmse": 0.03802901139594782,
+        "oos_r2_vs_train_mean": 0.00723207074648935,
+        "directional_accuracy_pct": 55.95940200246879
+      },
+      "tda_metrics": {
+        "mae": 0.025662877877670735,
+        "rmse": 0.03795692719492155,
+        "oos_r2_vs_train_mean": 0.010992097969941494,
+        "directional_accuracy_pct": 52.51680153614045
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": 7.941070774397652e-06,
+        "rmse": -7.208420102626512e-05,
+        "oos_r2": 0.003760027223452145,
+        "directional_accuracy_pct": -3.4426004663283436
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.00039939733277885846,
+          0.000339912306972943
+        ],
+        "rmse_delta": [
+          -0.0004056942118297097,
+          0.0002514189495563777
+        ],
+        "oos_r2_delta": [
+          -0.013520557863317635,
+          0.02098871515035669
+        ],
+        "directional_accuracy_delta_pct": [
+          -6.626961466406006,
+          0.0003434065934062811
+        ]
+      }
+    },
+    {
+      "scope": "fold_2",
+      "model": "RandomForest",
+      "fold_id": 2,
+      "regime": "2016-2017 IMF EFF & Fiscal Consolidation",
+      "n_validation": 6597,
+      "n_origin_dates": 481,
+      "base_metrics": {
+        "mae": 0.022668272883336702,
+        "rmse": 0.031316483679276294,
+        "oos_r2_vs_train_mean": -0.06014461563526896,
+        "directional_accuracy_pct": 48.71911474912839
+      },
+      "tda_metrics": {
+        "mae": 0.02247639150680312,
+        "rmse": 0.03092861774255641,
+        "oos_r2_vs_train_mean": -0.03404669252600967,
+        "directional_accuracy_pct": 43.95937547370017
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": -0.00019188137653358348,
+        "rmse": -0.00038786593671988334,
+        "oos_r2": 0.02609792310925929,
+        "directional_accuracy_pct": -4.759739275428217
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.0008017364934807189,
+          0.0002451718271252805
+        ],
+        "rmse_delta": [
+          -0.0011196711622432625,
+          0.00015208561388971
+        ],
+        "oos_r2_delta": [
+          -0.010222847778774248,
+          0.07955108386157124
+        ],
+        "directional_accuracy_delta_pct": [
+          -8.008767507225203,
+          -1.87051279933267
+        ]
+      }
+    },
+    {
+      "scope": "fold_3",
+      "model": "RandomForest",
+      "fold_id": 3,
+      "regime": "2018 Constitutional Crisis & 2019 Elections",
+      "n_validation": 6541,
+      "n_origin_dates": 481,
+      "base_metrics": {
+        "mae": 0.0271515703994163,
+        "rmse": 0.03994068703848072,
+        "oos_r2_vs_train_mean": 0.00812231209312786,
+        "directional_accuracy_pct": 53.8144014676655
+      },
+      "tda_metrics": {
+        "mae": 0.02714860425577744,
+        "rmse": 0.03994775346771093,
+        "oos_r2_vs_train_mean": 0.00777130894139233,
+        "directional_accuracy_pct": 52.285583244152264
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": -2.966143638857832e-06,
+        "rmse": 7.06642923020695e-06,
+        "oos_r2": -0.00035100315173552943,
+        "directional_accuracy_pct": -1.528818223513234
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -8.579898754948906e-05,
+          7.868322096468235e-05
+        ],
+        "rmse_delta": [
+          -0.00014045360465310148,
+          0.0001688052432593932
+        ],
+        "oos_r2_delta": [
+          -0.007880502527551923,
+          0.0071727583303353255
+        ],
+        "directional_accuracy_delta_pct": [
+          -3.0925658835128034,
+          -0.06234011671336276
+        ]
+      }
+    },
+    {
+      "scope": "fold_4",
+      "model": "RandomForest",
+      "fold_id": 4,
+      "regime": "2020-2021 COVID-19 Closure & Retail Liquidity Rally",
+      "n_validation": 8524,
+      "n_origin_dates": 449,
+      "base_metrics": {
+        "mae": 0.04557036292519648,
+        "rmse": 0.07227099107098246,
+        "oos_r2_vs_train_mean": -0.034154221578038824,
+        "directional_accuracy_pct": 48.46316283435007
+      },
+      "tda_metrics": {
+        "mae": 0.04532418690955915,
+        "rmse": 0.07197063313446343,
+        "oos_r2_vs_train_mean": -0.025576202565029682,
+        "directional_accuracy_pct": 48.193336461755045
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": -0.0002461760156373255,
+        "rmse": -0.0003003579365190301,
+        "oos_r2": 0.008578019013009142,
+        "directional_accuracy_pct": -0.26982637259502695
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.0004776256120839405,
+          -8.494059715074818e-06
+        ],
+        "rmse_delta": [
+          -0.000675594128299168,
+          9.247702874225372e-05
+        ],
+        "oos_r2_delta": [
+          -0.0027074623677166066,
+          0.019203652123490053
+        ],
+        "directional_accuracy_delta_pct": [
+          -0.7422286899107317,
+          0.19971364642460898
+        ]
+      }
+    },
+    {
+      "scope": "fold_5",
+      "model": "RandomForest",
+      "fold_id": 5,
+      "regime": "2022 Crisis Stress & 2023 Recovery",
+      "n_validation": 8394,
+      "n_origin_dates": 473,
+      "base_metrics": {
+        "mae": 0.04877161054243175,
+        "rmse": 0.071612368515886,
+        "oos_r2_vs_train_mean": -0.0011920629431094731,
+        "directional_accuracy_pct": 47.43864665237074
+      },
+      "tda_metrics": {
+        "mae": 0.04878987048588498,
+        "rmse": 0.07182753472309782,
+        "oos_r2_vs_train_mean": -0.007217455829606978,
+        "directional_accuracy_pct": 47.93900405051227
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": 1.8259943453224903e-05,
+        "rmse": 0.0002151662072118199,
+        "oos_r2": -0.006025392886497505,
+        "directional_accuracy_pct": 0.5003573981415244
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.0002537263192408577,
+          0.0003146222774399668
+        ],
+        "rmse_delta": [
+          -0.00010968328570604632,
+          0.0005012800749957077
+        ],
+        "oos_r2_delta": [
+          -0.01354659385888762,
+          0.0034023679992260737
+        ],
+        "directional_accuracy_delta_pct": [
+          -0.3284938188889307,
+          1.4497120055581556
+        ]
+      }
+    },
+    {
+      "scope": "fold_5_2022",
+      "model": "RandomForest",
+      "fold_id": 5,
+      "regime": "2022 stress",
+      "n_validation": 4212,
+      "n_origin_dates": 231,
+      "base_metrics": {
+        "mae": 0.058504240646568346,
+        "rmse": 0.08653094337707812,
+        "oos_r2_vs_train_mean": -0.012104136681392319,
+        "directional_accuracy_pct": 47.57834757834758
+      },
+      "tda_metrics": {
+        "mae": 0.05859534176984439,
+        "rmse": 0.08684857526076493,
+        "oos_r2_vs_train_mean": -0.01954809968315563,
+        "directional_accuracy_pct": 48.52801519468186
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": 9.11011232760453e-05,
+        "rmse": 0.00031763188368681694,
+        "oos_r2": -0.00744396300176331,
+        "directional_accuracy_pct": 0.9496676163342812
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.0004429950615407249,
+          0.0006586303101363356
+        ],
+        "rmse_delta": [
+          -0.00021022006500350554,
+          0.0008206006687198804
+        ],
+        "oos_r2_delta": [
+          -0.017968662700341198,
+          0.005815398714267567
+        ],
+        "directional_accuracy_delta_pct": [
+          -0.802694981248837,
+          2.9049734356552532
+        ]
+      }
+    },
+    {
+      "scope": "fold_5_2023",
+      "model": "RandomForest",
+      "fold_id": 5,
+      "regime": "2023 recovery",
+      "n_validation": 4182,
+      "n_origin_dates": 242,
+      "base_metrics": {
+        "mae": 0.03896916243180924,
+        "rmse": 0.052460785400617556,
+        "oos_r2_vs_train_mean": 0.027537729430064273,
+        "directional_accuracy_pct": 47.29794356767097
+      },
+      "tda_metrics": {
+        "mae": 0.03891405866186848,
+        "rmse": 0.05252253161354205,
+        "oos_r2_vs_train_mean": 0.025247210945614662,
+        "directional_accuracy_pct": 47.34576757532281
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": -5.510376994076471e-05,
+        "rmse": 6.174621292449195e-05,
+        "oos_r2": -0.0022905184844496107,
+        "directional_accuracy_pct": 0.04782400765184036
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.00023641978379988294,
+          0.00012199468851523011
+        ],
+        "rmse_delta": [
+          -0.00014978290531251145,
+          0.00027684261320206174
+        ],
+        "oos_r2_delta": [
+          -0.009589773156325126,
+          0.006272419634707128
+        ],
+        "directional_accuracy_delta_pct": [
+          -0.23658140686572315,
+          0.3880763629346844
+        ]
+      }
+    },
+    {
+      "scope": "fold_1",
+      "model": "XGBoost",
+      "fold_id": 1,
+      "regime": "2014-2015 Pre-election & Presidential/Parliamentary Transition",
+      "n_validation": 7291,
+      "n_origin_dates": 480,
+      "base_metrics": {
+        "mae": 0.025695517432665484,
+        "rmse": 0.03794576398079083,
+        "oos_r2_vs_train_mean": 0.011573751137606836,
+        "directional_accuracy_pct": 52.50308599643396
+      },
+      "tda_metrics": {
+        "mae": 0.025696801852634423,
+        "rmse": 0.038060831922976664,
+        "oos_r2_vs_train_mean": 0.005569991502456961,
+        "directional_accuracy_pct": 52.47565491702099
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": 1.2844199689387992e-06,
+        "rmse": 0.00011506794218583277,
+        "oos_r2": -0.0060037596351498745,
+        "directional_accuracy_pct": -0.027431079412970405
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.0002437288536916499,
+          0.00022241834992310928
+        ],
+        "rmse_delta": [
+          -0.0001893635225157295,
+          0.00039223390268316966
+        ],
+        "oos_r2_delta": [
+          -0.01961790891264752,
+          0.010679589516874746
+        ],
+        "directional_accuracy_delta_pct": [
+          -1.8991505260418602,
+          1.7887720268983183
+        ]
+      }
+    },
+    {
+      "scope": "fold_2",
+      "model": "XGBoost",
+      "fold_id": 2,
+      "regime": "2016-2017 IMF EFF & Fiscal Consolidation",
+      "n_validation": 6597,
+      "n_origin_dates": 481,
+      "base_metrics": {
+        "mae": 0.022385553242467472,
+        "rmse": 0.030529755851923,
+        "oos_r2_vs_train_mean": -0.007548104426590374,
+        "directional_accuracy_pct": 45.79354251932697
+      },
+      "tda_metrics": {
+        "mae": 0.022344328649937753,
+        "rmse": 0.030461473982813906,
+        "oos_r2_vs_train_mean": -0.003046245109818102,
+        "directional_accuracy_pct": 45.32363195391845
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": -4.122459252971916e-05,
+        "rmse": -6.828186910909362e-05,
+        "oos_r2": 0.004501859316772272,
+        "directional_accuracy_pct": -0.4699105654085187
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.00022667960996573718,
+          0.00010639919159674559
+        ],
+        "rmse_delta": [
+          -0.0002607597128574681,
+          8.148310135037244e-05
+        ],
+        "oos_r2_delta": [
+          -0.00559169909721543,
+          0.017027906715227466
+        ],
+        "directional_accuracy_delta_pct": [
+          -1.4278282320478108,
+          0.5377477652545666
+        ]
+      }
+    },
+    {
+      "scope": "fold_3",
+      "model": "XGBoost",
+      "fold_id": 3,
+      "regime": "2018 Constitutional Crisis & 2019 Elections",
+      "n_validation": 6541,
+      "n_origin_dates": 481,
+      "base_metrics": {
+        "mae": 0.027806710937950094,
+        "rmse": 0.040479388683570455,
+        "oos_r2_vs_train_mean": -0.018814105625502675,
+        "directional_accuracy_pct": 48.87631860571778
+      },
+      "tda_metrics": {
+        "mae": 0.027582180157481005,
+        "rmse": 0.04030429808792908,
+        "oos_r2_vs_train_mean": -0.010019557123528866,
+        "directional_accuracy_pct": 49.09035315700963
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": -0.00022453078046908923,
+        "rmse": -0.0001750905956413723,
+        "oos_r2": 0.008794548501973809,
+        "directional_accuracy_pct": 0.2140345512918529
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.0004042111035649131,
+          -5.79453337790291e-05
+        ],
+        "rmse_delta": [
+          -0.00040058221026430843,
+          4.06159875247945e-05
+        ],
+        "oos_r2_delta": [
+          -0.0018264612250029702,
+          0.02153850231822616
+        ],
+        "directional_accuracy_delta_pct": [
+          -1.1156000190893924,
+          1.4402521043189047
+        ]
+      }
+    },
+    {
+      "scope": "fold_4",
+      "model": "XGBoost",
+      "fold_id": 4,
+      "regime": "2020-2021 COVID-19 Closure & Retail Liquidity Rally",
+      "n_validation": 8524,
+      "n_origin_dates": 449,
+      "base_metrics": {
+        "mae": 0.04597081513945865,
+        "rmse": 0.07309985243607696,
+        "oos_r2_vs_train_mean": -0.05801125811201158,
+        "directional_accuracy_pct": 48.5452839042703
+      },
+      "tda_metrics": {
+        "mae": 0.04532081984560613,
+        "rmse": 0.0732776983185224,
+        "oos_r2_vs_train_mean": -0.06316562797690306,
+        "directional_accuracy_pct": 49.14359455654622
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": -0.0006499952938525191,
+        "rmse": 0.00017784588244544597,
+        "oos_r2": -0.005154369864891484,
+        "directional_accuracy_pct": 0.5983106522759201
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.0011366143995865956,
+          -0.00020938168101561992
+        ],
+        "rmse_delta": [
+          -0.0005305098230291584,
+          0.0007777731220322893
+        ],
+        "oos_r2_delta": [
+          -0.02132531548398884,
+          0.017723848684165888
+        ],
+        "directional_accuracy_delta_pct": [
+          -0.5128254500666357,
+          1.992056965179219
+        ]
+      }
+    },
+    {
+      "scope": "fold_5",
+      "model": "XGBoost",
+      "fold_id": 5,
+      "regime": "2022 Crisis Stress & 2023 Recovery",
+      "n_validation": 8394,
+      "n_origin_dates": 473,
+      "base_metrics": {
+        "mae": 0.047881373637327834,
+        "rmse": 0.07156117427635976,
+        "oos_r2_vs_train_mean": 0.00023888946540018274,
+        "directional_accuracy_pct": 52.81153204670003
+      },
+      "tda_metrics": {
+        "mae": 0.047815703744998966,
+        "rmse": 0.07166586460122822,
+        "oos_r2_vs_train_mean": -0.002688448619923234,
+        "directional_accuracy_pct": 51.90612342149154
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": -6.566989232886788e-05,
+        "rmse": 0.00010469032486845609,
+        "oos_r2": -0.0029273380853234165,
+        "directional_accuracy_pct": -0.9054086252084872
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.0004601743809267139,
+          0.00030689804407006113
+        ],
+        "rmse_delta": [
+          -0.00042783612273352805,
+          0.00061379801004352
+        ],
+        "oos_r2_delta": [
+          -0.01664476947767164,
+          0.01213883822615993
+        ],
+        "directional_accuracy_delta_pct": [
+          -2.302728595320514,
+          0.43874095887759407
+        ]
+      }
+    },
+    {
+      "scope": "fold_5_2022",
+      "model": "XGBoost",
+      "fold_id": 5,
+      "regime": "2022 stress",
+      "n_validation": 4212,
+      "n_origin_dates": 231,
+      "base_metrics": {
+        "mae": 0.058140275004436894,
+        "rmse": 0.08679201856510123,
+        "oos_r2_vs_train_mean": -0.018220651391006815,
+        "directional_accuracy_pct": 51.75688509021842
+      },
+      "tda_metrics": {
+        "mae": 0.05801240276626107,
+        "rmse": 0.08676761173496295,
+        "oos_r2_vs_train_mean": -0.017648063159154237,
+        "directional_accuracy_pct": 51.566951566951566
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": -0.00012787223817582044,
+        "rmse": -2.4406830138282154e-05,
+        "oos_r2": 0.0005725882318525777,
+        "directional_accuracy_pct": -0.18993352326685198
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.0007089472806613956,
+          0.00036493587861564887
+        ],
+        "rmse_delta": [
+          -0.0008676220565988869,
+          0.0006687415506560549
+        ],
+        "oos_r2_delta": [
+          -0.015328605115093229,
+          0.02115653595999566
+        ],
+        "directional_accuracy_delta_pct": [
+          -1.774141850207644,
+          1.076968035712544
+        ]
+      }
+    },
+    {
+      "scope": "fold_5_2023",
+      "model": "XGBoost",
+      "fold_id": 5,
+      "regime": "2023 recovery",
+      "n_validation": 4182,
+      "n_origin_dates": 242,
+      "base_metrics": {
+        "mae": 0.037548879003596776,
+        "rmse": 0.05188301428059412,
+        "oos_r2_vs_train_mean": 0.0488399884708165,
+        "directional_accuracy_pct": 53.87374461979913
+      },
+      "tda_metrics": {
+        "mae": 0.03754585767193442,
+        "rmse": 0.052213122237966744,
+        "oos_r2_vs_train_mean": 0.036697888936337186,
+        "directional_accuracy_pct": 52.24772835963654
+      },
+      "paired_delta_tda_minus_base": {
+        "mae": -3.021331662356186e-06,
+        "rmse": 0.0003301079573726218,
+        "oos_r2": -0.012142099534479311,
+        "directional_accuracy_pct": -1.6260162601625936
+      },
+      "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 1000,
+      "bootstrap_block_sessions": 20,
+      "paired_delta_ci95": {
+        "mae_delta": [
+          -0.0005236646117946737,
+          0.0004894674626274694
+        ],
+        "rmse_delta": [
+          -0.00030210369961697364,
+          0.0009046093237265136
+        ],
+        "oos_r2_delta": [
+          -0.031061781040620965,
+          0.013405957367957867
+        ],
+        "directional_accuracy_delta_pct": [
+          -3.8661952408135893,
+          0.7247570332480817
+        ]
+      }
+    }
+  ],
+  "stability_audit": {
+    "norm": "L1 of fixed-bin integrated Betti-1 feature vector",
+    "input_norm": "L-infinity on the observed return window",
+    "test_partition_used": false,
+    "all_folds_passed": true,
+    "folds": [
+      {
+        "fold_id": 1,
+        "regime": "2014-2015 Pre-election & Presidential/Parliamentary Transition",
+        "grid_max": 0.19497950057884963,
+        "grid_edges": [
+          0.0,
+          0.006093109393089051,
+          0.012186218786178102,
+          0.018279328179267154,
+          0.024372437572356204,
+          0.030465546965445255,
+          0.03655865635853431,
+          0.042651765751623355,
+          0.04874487514471241,
+          0.05483798453780146,
+          0.06093109393089051,
+          0.06702420332397956,
+          0.07311731271706862,
+          0.07921042211015766,
+          0.08530353150324671,
+          0.09139664089633577,
+          0.09748975028942482,
+          0.10358285968251386,
+          0.10967596907560292,
+          0.11576907846869197,
+          0.12186218786178102,
+          0.12795529725487007,
+          0.1340484066479591,
+          0.1401415160410482,
+          0.14623462543413723,
+          0.15232773482722628,
+          0.15842084422031533,
+          0.16451395361340437,
+          0.17060706300649342,
+          0.1767001723995825,
+          0.18279328179267154,
+          0.1888863911857606,
+          0.19497950057884963
+        ],
+        "training_rows_for_grid": 34869,
+        "continuous_training_rows": 20944,
+        "continuous_validation_rows": 7291,
+        "norm": "L1 of fixed-bin integrated Betti-1 feature vector",
+        "input_norm": "L-infinity on the observed return window",
+        "epsilon": 0.0001,
+        "embedding_dimension": 2,
+        "windows_checked": 40,
+        "passed": true,
+        "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
+        "max_observed_feature_l1": 0.001004423014819622,
+        "max_calculated_bound": 0.007269622637011569,
+        "failures": []
+      },
+      {
+        "fold_id": 2,
+        "regime": "2016-2017 IMF EFF & Fiscal Consolidation",
+        "grid_max": 0.18379887049943514,
+        "grid_edges": [
+          0.0,
+          0.005743714703107348,
+          0.011487429406214696,
+          0.017231144109322045,
+          0.022974858812429392,
+          0.02871857351553674,
+          0.03446228821864409,
+          0.04020600292175144,
+          0.045949717624858784,
+          0.05169343232796613,
+          0.05743714703107348,
+          0.06318086173418083,
+          0.06892457643728818,
+          0.07466829114039553,
+          0.08041200584350287,
+          0.08615572054661022,
+          0.09189943524971757,
+          0.09764314995282491,
+          0.10338686465593226,
+          0.10913057935903961,
+          0.11487429406214696,
+          0.1206180087652543,
+          0.12636172346836166,
+          0.132105438171469,
+          0.13784915287457636,
+          0.1435928675776837,
+          0.14933658228079105,
+          0.15508029698389839,
+          0.16082401168700575,
+          0.16656772639011308,
+          0.17231144109322044,
+          0.17805515579632777,
+          0.18379887049943514
+        ],
+        "training_rows_for_grid": 43941,
+        "continuous_training_rows": 28238,
+        "continuous_validation_rows": 6597,
+        "norm": "L1 of fixed-bin integrated Betti-1 feature vector",
+        "input_norm": "L-infinity on the observed return window",
+        "epsilon": 0.0001,
+        "embedding_dimension": 2,
+        "windows_checked": 40,
+        "passed": true,
+        "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
+        "max_observed_feature_l1": 0.001113669015467167,
+        "max_calculated_bound": 0.00934861135976647,
+        "failures": []
+      },
+      {
+        "fold_id": 3,
+        "regime": "2018 Constitutional Crisis & 2019 Elections",
+        "grid_max": 0.1733860536470434,
+        "grid_edges": [
+          0.0,
+          0.005418314176470106,
+          0.010836628352940213,
+          0.01625494252941032,
+          0.021673256705880425,
+          0.027091570882350532,
+          0.03250988505882064,
+          0.03792819923529074,
+          0.04334651341176085,
+          0.04876482758823096,
+          0.054183141764701064,
+          0.059601455941171166,
+          0.06501977011764128,
+          0.07043808429411139,
+          0.07585639847058148,
+          0.08127471264705159,
+          0.0866930268235217,
+          0.09211134099999181,
+          0.09752965517646192,
+          0.10294796935293202,
+          0.10836628352940213,
+          0.11378459770587224,
+          0.11920291188234233,
+          0.12462122605881244,
+          0.13003954023528255,
+          0.13545785441175265,
+          0.14087616858822277,
+          0.14629448276469287,
+          0.15171279694116296,
+          0.1571311111176331,
+          0.16254942529410318,
+          0.1679677394705733,
+          0.1733860536470434
+        ],
+        "training_rows_for_grid": 53015,
+        "continuous_training_rows": 34845,
+        "continuous_validation_rows": 6541,
+        "norm": "L1 of fixed-bin integrated Betti-1 feature vector",
+        "input_norm": "L-infinity on the observed return window",
+        "epsilon": 0.0001,
+        "embedding_dimension": 2,
+        "windows_checked": 40,
+        "passed": true,
+        "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
+        "max_observed_feature_l1": 0.001193748517835047,
+        "max_calculated_bound": 0.009599433232784749,
+        "failures": []
+      },
+      {
+        "fold_id": 4,
+        "regime": "2020-2021 COVID-19 Closure & Retail Liquidity Rally",
+        "grid_max": 0.1679762831704047,
+        "grid_edges": [
+          0.0,
+          0.005249258849075147,
+          0.010498517698150293,
+          0.01574777654722544,
+          0.020997035396300587,
+          0.026246294245375733,
+          0.03149555309445088,
+          0.03674481194352602,
+          0.041994070792601174,
+          0.047243329641676324,
+          0.05249258849075147,
+          0.05774184733982661,
+          0.06299110618890176,
+          0.06824036503797691,
+          0.07348962388705205,
+          0.0787388827361272,
+          0.08398814158520235,
+          0.0892374004342775,
+          0.09448665928335265,
+          0.09973591813242778,
+          0.10498517698150293,
+          0.11023443583057808,
+          0.11548369467965322,
+          0.12073295352872837,
+          0.12598221237780352,
+          0.13123147122687867,
+          0.13648073007595382,
+          0.14172998892502897,
+          0.1469792477741041,
+          0.15222850662317924,
+          0.1574777654722544,
+          0.16272702432132954,
+          0.1679762831704047
+        ],
+        "training_rows_for_grid": 62247,
+        "continuous_training_rows": 41320,
+        "continuous_validation_rows": 8524,
+        "norm": "L1 of fixed-bin integrated Betti-1 feature vector",
+        "input_norm": "L-infinity on the observed return window",
+        "epsilon": 0.0001,
+        "embedding_dimension": 2,
+        "windows_checked": 40,
+        "passed": true,
+        "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
+        "max_observed_feature_l1": 0.0012819320755231706,
+        "max_calculated_bound": 0.008912949766001493,
+        "failures": []
+      },
+      {
+        "fold_id": 5,
+        "regime": "2022 Crisis Stress & 2023 Recovery",
+        "grid_max": 0.1811745116498647,
+        "grid_edges": [
+          0.0,
+          0.005661703489058272,
+          0.011323406978116544,
+          0.016985110467174817,
+          0.022646813956233088,
+          0.028308517445291358,
+          0.033970220934349635,
+          0.039631924423407905,
+          0.045293627912466175,
+          0.050955331401524445,
+          0.056617034890582715,
+          0.06227873837964099,
+          0.06794044186869927,
+          0.07360214535775754,
+          0.07926384884681581,
+          0.08492555233587408,
+          0.09058725582493235,
+          0.09624895931399062,
+          0.10191066280304889,
+          0.10757236629210716,
+          0.11323406978116543,
+          0.11889577327022371,
+          0.12455747675928198,
+          0.13021918024834025,
+          0.13588088373739854,
+          0.1415425872264568,
+          0.14720429071551508,
+          0.15286599420457334,
+          0.15852769769363162,
+          0.16418940118268988,
+          0.16985110467174816,
+          0.17551280816080642,
+          0.1811745116498647
+        ],
+        "training_rows_for_grid": 71185,
+        "continuous_training_rows": 49792,
+        "continuous_validation_rows": 8394,
+        "norm": "L1 of fixed-bin integrated Betti-1 feature vector",
+        "input_norm": "L-infinity on the observed return window",
+        "epsilon": 0.0001,
+        "embedding_dimension": 2,
+        "windows_checked": 40,
+        "passed": true,
+        "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
+        "max_observed_feature_l1": 0.0008046120055951178,
+        "max_calculated_bound": 0.00848129900961872,
+        "failures": []
+      }
+    ],
+    "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof"
+  },
+  "metrics_file": "D:\\projects\\final-research-stock-temp-new\\reports\\tda_validation_metrics.csv",
+  "regime_metrics_file": "D:\\projects\\final-research-stock-temp-new\\reports\\tda_regime_metrics.csv",
+  "oof_predictions_file": "D:\\projects\\final-research-stock-temp-new\\data\\v2\\tda_oof_predictions.parquet",
+  "feature_panel_file": "D:\\projects\\final-research-stock-temp-new\\data\\v2\\tda_fold_feature_panel.parquet",
+  "test_partition_excluded_before_feature_generation": true,
+  "test_partition_used": false,
+  "elapsed_seconds": 314.77
+}

@@ -1,0 +1,17 @@
+# Initial TDA adaptation settings. The abstracts do not specify the window
+# length or Betti-curve discretization, so these remain explicit experiment
+# choices rather than claims of exact paper reproduction.
+window_observations: 60
+embedding_dimension: 2
+delay: 1
+betti_grid_bins: 32
+distance_quantile: 0.995
+grid_fit_stride: 63
+n_jobs: 4
+stability_epsilon: 0.0001
+stability_sample_windows: 40
+nystroem_components: 128
+primary_horizon: 5
+bootstrap_replicates: 1000
+bootstrap_block_sessions: 20
+phase3_stability_sample_windows: 1000

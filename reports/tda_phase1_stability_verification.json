@@ -1,0 +1,23 @@
+{
+  "verification": "phase_1_corrected_stability_audit",
+  "fold_id": 5,
+  "max_train_date": "2021-12-02",
+  "n_train_rows": 71185,
+  "continuous_return_windows": true,
+  "filtration_grid_max": 0.1811745116498647,
+  "filtration_grid_bins": 32,
+  "grid_fitted_from_training_windows_only": true,
+  "stability_audit": {
+    "norm": "L1 of fixed-bin integrated Betti-1 feature vector",
+    "input_norm": "L-infinity on the observed return window",
+    "epsilon": 0.0001,
+    "embedding_dimension": 2,
+    "windows_checked": 40,
+    "passed": true,
+    "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
+    "max_observed_feature_l1": 0.0008046120055951178,
+    "max_calculated_bound": 0.00848129900961872,
+    "failures": []
+  },
+  "test_partition_used": false
+}
