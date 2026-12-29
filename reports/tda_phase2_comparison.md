@@ -67,12 +67,13 @@ a model or claiming a general regime effect.
 
 ## Stability verification
 
-The corrected numerical stability audit sampled 40 training windows per fold,
-using the same fold-specific filtration grid as feature generation. **All
+The numerical stability audit was recomputed on the same 40 training windows
+per fold and the same fold-specific filtration grids, using the corrected
+aggregate that accounts for unmatched bars on both diagram sides. **All
 200/200 sampled checks passed.** Across folds, the largest observed feature
-L1 change was `0.0012819321`; the largest calculated bound was `0.0095994332`.
-These finite sampled checks are not a proof of a general theorem or of forecast
-stability.
+L1 change was `0.0012819321`; the largest recalculated bound was
+`0.0191988665`. These finite sampled checks are not a proof of a general
+theorem or of forecast stability.
 
 ## Conclusion and limitations
 

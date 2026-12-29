@@ -20,6 +20,48 @@ OUTPUT_JSON_PATH = REPORTS_DIR / "tda_phase3_stability_verification.json"
 OUTPUT_CSV_PATH = REPORTS_DIR / "tda_phase3_stability_samples.csv"
 
 
+def _observed_to_bound_summary(checks: pd.DataFrame) -> Dict[str, Any]:
+    observed = checks["observed_feature_l1"].to_numpy(dtype=float)
+    bounds = checks["calculated_bound"].to_numpy(dtype=float)
+    if (
+        len(observed) == 0
+        or not np.isfinite(observed).all()
+        or not np.isfinite(bounds).all()
+        or (observed < 0).any()
+        or (bounds <= 0).any()
+    ):
+        raise ValueError("stability audit values must be finite with positive bounds")
+    ratios = pd.Series(observed / bounds, index=checks.index)
+    if not np.isfinite(ratios.to_numpy()).all():
+        raise ValueError("stability audit ratios must be finite and non-negative")
+
+    def summarize(values: pd.Series) -> Dict[str, Any]:
+        array = values.to_numpy(dtype=float)
+        return {
+            "n": int(len(array)),
+            "median": float(np.quantile(array, 0.50)),
+            "p90": float(np.quantile(array, 0.90)),
+            "p95": float(np.quantile(array, 0.95)),
+            "p99": float(np.quantile(array, 0.99)),
+            "maximum": float(array.max()),
+            "exceedances_above_1": int(np.count_nonzero(array > 1.0)),
+        }
+
+    by_fold = {
+        str(int(fold_id)): summarize(group["ratio"])
+        for fold_id, group in checks.assign(ratio=ratios).groupby("fold_id", sort=True)
+    }
+    return {
+        "definition": "observed_feature_l1 / calculated_bound",
+        "interpretation": (
+            "descriptive summary of the sampled perturbations; it does not prove "
+            "the bound for unsampled inputs"
+        ),
+        "overall": summarize(ratios),
+        "by_fold": by_fold,
+    }
+
+
 def run_phase3_stability_verification() -> Dict[str, Any]:
     started = time.time()
     settings = load_yaml(CONFIG_DIR / "tda.yaml")
@@ -128,6 +170,9 @@ def run_phase3_stability_verification() -> Dict[str, Any]:
     checks_df = pd.DataFrame(sample_rows)
     if checks_df.empty:
         raise RuntimeError("expanded stability audit produced no sampled windows")
+    checks_df["observed_to_bound_ratio"] = (
+        checks_df["observed_feature_l1"] / checks_df["calculated_bound"]
+    )
     checks_df.to_csv(OUTPUT_CSV_PATH, index=False)
     all_bounds_passed = all(item["passed"] for item in fold_results)
     report: Dict[str, Any] = {
@@ -140,51 +185,97 @@ def run_phase3_stability_verification() -> Dict[str, Any]:
             "deterministic evenly spaced sample over sorted, eligible training "
             "stock/session keys in each fold"
         ),
+        "sample_size_rationale": (
+            "1,000 per fold is an expanded finite-audit budget chosen for "
+            "reproducible coverage at manageable runtime; it is not a "
+            "statistical power calculation"
+        ),
         "perturbation": {
             "distribution": "independent Uniform[-epsilon, +epsilon] per return",
             "epsilon": float(settings["stability_epsilon"]),
+            "epsilon_rationale": (
+                "fixed numerical audit scale from config/tda.yaml; not estimated "
+                "from market noise and not an optimized or theorem-prescribed value"
+            ),
             "input_norm": "L-infinity on the 60-return input window",
             "random_seed": SEED,
+            "scope": (
+                "random perturbations inside the configured L-infinity ball; "
+                "not an adversarial or exhaustive perturbation search"
+            ),
         },
         "feature_definition": {
             "embedding_dimension": dimension,
             "delay": int(settings["delay"]),
             "filtration": "Euclidean Vietoris-Rips H1 with each fold's saved training-only grid",
             "cutoff_rule": "same final grid edge passed as Ripser thresh and as the integration endpoint",
+            "common_filtration_interval": "[0,T], with T equal to the fold-specific final grid edge",
+            "grid_bins": int(settings["betti_grid_bins"]),
+            "bin_boundaries": (
+                "a_k = k*T/m for k=0,...,m; fold-specific saved grid edges"
+            ),
+            "feature_values": "raw, unnormalized integrals of beta_1 over each bin",
+            "right_censoring": (
+                "death=+infinity from the Ripser threshold is clipped to T "
+                "when integrating the Betti curve"
+            ),
             "feature_norm": "L1 of fixed-bin integrated Betti-1 vector",
-            "pair_count_rule": "max(number of H1 intervals in the two returned diagrams)",
+            "pair_count_rule": (
+                "max(number of returned H1 pairs); right-censored pairs are "
+                "assigned death T in the capped-barcode interpretation"
+            ),
+            "locked_test_rows_used": 0,
         },
+        "audit_bound_scale": (
+            "Each per-window calculated bound uses that window's realized maximum "
+            "absolute return perturbation, which is no greater than configured epsilon."
+        ),
+        "observed_to_bound_ratio": _observed_to_bound_summary(checks_df),
         "bound_derivation": {
             "step_1": (
                 "For a coordinate-wise delay embedding of dimension d and input "
                 "L-infinity change at most epsilon, each embedded point moves at "
-                "most sqrt(d)*epsilon in Euclidean norm."
+                "most eta=sqrt(d)*epsilon in Euclidean norm."
             ),
             "step_2": (
                 "By the reverse triangle inequality, each corresponding Rips "
-                "edge length changes by at most 2*sqrt(d)*epsilon."
+                "edge length changes by at most delta_R=2*eta=2*sqrt(d)*epsilon."
             ),
             "step_3": (
-                "The Rips filtrations are therefore interleaved by that maximum "
-                "edge-length distortion; persistence-diagram stability gives a "
-                "matching with endpoint error bounded by the same delta."
+                "Cap every Rips edge weight at the common cutoff T. The cap "
+                "min(weight,T) is 1-Lipschitz, so the capped filtrations retain "
+                "edge distortion at most delta_R. They agree with the thresholded "
+                "filtrations below T; at T every edge and hence the full simplex "
+                "is present, so bars still alive are assigned death T. "
+                "Apply persistence-diagram stability to these capped filtrations "
+                "to obtain a matching with endpoint error at most delta_R."
             ),
             "step_4": (
-                "The L1 change of one matched interval indicator is at most "
-                "|birth-birth_prime|+|death-death_prime| <= 2*delta. Fixed-bin "
-                "integration and clipping to the shared [0,T] range cannot "
-                "increase the L1 difference."
+                "Let M be the number of matched pairs and U,U_prime the "
+                "unmatched bars in the respective diagrams. Each matched pair "
+                "contributes at most 2*delta_R; each unmatched bar has lifetime "
+                "at most 2*delta_R by its diagonal match. Thus the Betti-curve "
+                "L1 difference is at most 2*delta_R*(M+U+U_prime) = "
+                "2*delta_R*(|D|+|D_prime|-M) <= 4*N*delta_R, where "
+                "N=max(|D|,|D_prime|). For bins I_k partitioning [0,T], the "
+                "triangle inequality gives sum_k |integral_I_k(beta-beta_prime)| "
+                "<= integral_0^T |beta-beta_prime|; raw bin integration "
+                "therefore cannot increase the L1 difference."
             ),
             "result": (
-                "With N=max(|D|,|D_prime|), including unmatched bars matched "
-                "to the diagonal, the calculated feature bound is "
-                "2*N*delta = 4*N*sqrt(d)*epsilon."
+                "With N=max(|D|,|D_prime|), including bars matched to the "
+                "diagonal on either side, the calculated feature bound is "
+                "4*N*delta_R = 8*N*eta = 8*N*sqrt(d)*epsilon. Here delta_R "
+                "denotes edge/filtration shift; eta denotes embedded-point "
+                "displacement. In each audit row, epsilon in this expression "
+                "is replaced by that window's realized maximum absolute "
+                "coordinate perturbation."
             ),
             "scope_limit": (
                 "This bound is conditional on the stated coordinate-wise "
-                "perturbation, Euclidean edge filtration, common truncation, "
-                "persistence matching, and fixed-grid interval-integral feature. "
-                "The finite sample audit is not a proof of the general theorem."
+                "perturbation, capped Euclidean edge filtration, persistence "
+                "matching, and fixed-grid interval-integral feature. The finite "
+                "sample audit is not a proof of the general theorem."
             ),
         },
         "literature": [
@@ -196,9 +287,9 @@ def run_phase3_stability_verification() -> Dict[str, Any]:
                 ),
                 "doi": "10.1007/s00454-006-1276-5",
                 "verification": (
-                    "Bibliographic metadata verified via Crossref. The direct "
-                    "publisher full-text fetch was unavailable in this run; no "
-                    "theorem number is asserted."
+                    "Bibliographic metadata verified via Crossref. Cited for the "
+                    "persistence-diagram stability principle only; the capped "
+                    "filtration and feature-vector derivation are stated here."
                 ),
             },
             {

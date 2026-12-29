@@ -6,7 +6,7 @@
 
 ## Summary
 
-The base event counts are consistent once the event inventory is distinguished from the event-study-eligible subset. Two implementation issues were found in the prior TDA experiment: return windows could bridge missing CSE sessions, and the stability calculation used a factor that was half the conservative bound derived for the implemented embedding and integrated Betti features. The stability diagrams also did not explicitly pass the same filtration cutoff as feature generation.
+The base event counts are consistent once the event inventory is distinguished from the event-study-eligible subset. Three implementation issues were found in the prior TDA experiment: return windows could bridge missing CSE sessions, the stability aggregation did not account for unmatched bars on both diagram sides, and the stability diagrams did not explicitly pass the same filtration cutoff as feature generation.
 
 The TDA code now requires adjacent CSE sessions throughout every return window, shares one H1 diagram helper between feature generation and stability auditing, and reports a calculated bound rather than calling a finite check a proof. Focused tests pass. The original TDA feature counts, metrics, and stability JSON remain available as historical artifacts, but they must not be used as corrected results.
 
@@ -17,18 +17,20 @@ The TDA code now requires adjacent CSE sessions throughout every return window, 
 | Event and cluster counts | The event audit records 149 raw rows, 7 exact duplicates removed, 142 master events, and 131 total event clusters. The event-study audit evaluates 138 of those events in 128 clusters across 361 stocks. These counts describe different populations and are not contradictory. | No data change. Future reporting must distinguish **142 verified master events / 131 clusters** from **138 event-study-eligible events / 128 evaluated clusters**. |
 | TDA session continuity | The prior return builder took price differences between successive recorded stock rows without requiring adjacent CSE `session_idx_2000` values. In the 20-stock panel, the audit found 2,151 non-adjacent observation intervals. Of 91,156 previously accepted windows, 23,478 crossed at least one missing session. Only 67,678 panel origins satisfy the 60-return continuity rule, before target-label filtering. | Return increments are now finite only when their two closes are on adjacent CSE sessions. `_return_window` already rejects any window containing a non-finite return, so a window cannot bridge a gap. |
 | Forecast-origin alignment | The base target is `log(close[t+h] / close[t])` after reindexing stock history to the complete trading-session calendar. TDA rows are keyed to the exact origin session, and their rolling input ends at that session; Takens vectors use the current and past returns only. A focused synthetic test verifies that post-origin return values do not enter the point cloud. | No target-alignment code change was required. A regression test now protects the origin cutoff. The project’s TDA evaluation filters out the test partition before model fitting and scoring; the existing feature-building command may calculate causal feature rows for test dates, but it does not use test labels or scores for TDA evaluation or selection. |
-| Stability-bound calculation | With input perturbation `||r-r'||∞ ≤ ε`, each delay-vector coordinate changes by at most ε, so each embedded point moves by at most `√d ε` in Euclidean norm. Pairwise Rips distances can therefore change by at most `2√d ε`. Under the corresponding persistence-diagram matching, the L1 difference of integrated interval features is bounded by at most twice the diagram displacement per matched H1 pair. With `N_pair = max(|D|, |D'|)`, the implemented conservative calculation is `B = 4 N_pair √d ε`. | Replaced the previous `2 N_pair √d ε` calculation with `4 N_pair √d ε`. The result field is now named `calculated_bound`; its metadata explicitly says that sampled checks are not a proof. |
+| Stability-bound aggregation | With input perturbation `||r-r'||∞ ≤ ε`, each embedded point moves by at most `√d ε`, so Rips edge distortion is `δ_R ≤ 2√d ε`. If `M` pairs are matched and `U,U'` bars are unmatched, matched pairs and each unmatched bar contribute at most `2δ_R`; hence the total is `2δ_R(M+U+U') = 2δ_R(|D|+|D'|-M) ≤ 4N_pairδ_R = 8N_pair√d ε`, where `N_pair=max(|D|,|D'|)`. The old `4N_pair√d ε` aggregate omitted simultaneous unmatched bars on both sides. | Phase 1 and Phase 2's unchanged 40-window audits and Phase 3's 5,000-window audit were recomputed with the corrected aggregate. Phase 3 per-window bounds, ratios, quantiles, violation counts, fold summaries, JSON, and CSV were regenerated; the locked test remained excluded. |
 | Filtration consistency | Feature generation used `ripser(..., thresh=grid_max)`, while the previous stability check ran Ripser without an explicit threshold. Although the same grid was used to integrate the returned diagrams, the persistence computations were not configured identically. | Both paths now call the same H1 helper with `thresh=grid_edges[-1]`, then integrate over the same fixed grid. |
 | Training-only grid | The fold-5 grid is derived from purged fold-5 training keys only. After enforcing continuous return windows, a corrected grid fit on 71,185 fold-5 training rows has 32 bins and maximum filtration value `0.1811745116498647`. The prior maximum was `0.1902115309644933`; it was derived from windows that could cross gaps. | The corrected fold-5 grid is recorded in `tda_phase1_stability_verification.json`. A five-fold experiment must fit a separate grid using each fold’s training data; reusing the fold-5 grid for earlier folds would expose those folds to later-regime scale information. |
 
-## Corrected sampled stability audit
+## Historical Phase 1 and corrected Phase 3 stability audits
 
-The deterministic audit was rerun on 40 complete, continuous training windows with `ε = 0.0001`, embedding dimension `d = 2`, and the corrected fold-5 training-only grid:
+The deterministic Phase 1 audit was recomputed on the same 40 complete, continuous training windows with `ε = 0.0001`, embedding dimension `d = 2`, and the same fold-5 training-only grid:
 
 - Maximum observed L1 feature-vector difference: `0.0008046120`
-- Maximum calculated bound: `0.0084812990`
+- Corrected maximum calculated bound: `0.0169625980`
 - Sampled checks passed: `40 / 40`
 - Test partition used: `false`
+
+The corrected Phase 3 audit is reported separately below.
 
 This is a numerical check on the sampled windows under the stated norms and filtration. It is **not** a proof of a general stability theorem or downstream forecast stability. The derivation relies on the stated point-cloud perturbation, Vietoris–Rips distance convention, persistence matching, and fixed-grid interval-integral representation; see the Phase 4 review for the distinction between this implementation-specific calculation and the cited general stability literature.
 
@@ -40,7 +42,7 @@ This is a numerical check on the sampled windows under the stated norms and filt
 - Event inventory audit: `reports/v2_phase3_events.json`
 - Event-study eligibility audit: `reports/v2_phase4_event_study.json`
 - Split/target implementation: `src/v2/feature_engineering.py` and `src/v2/splits_and_leakage.py`
-- Validation command: `python -m pytest tests/test_v2_tda.py -q` — **7 passed**
+- Current validation command: `python -m pytest tests/test_v2_tda.py -q` — **20 passed**
 
 The existing fold-5-only outputs predate these corrections. Their reported 91,156 valid rows and fold-5 metrics are historical and superseded by the completed five-fold evaluation in `reports/tda_experiment.json`, `reports/tda_validation_metrics.csv`, `reports/tda_regime_metrics.csv`, and `reports/tda_stability_audit.json`. The Phase 2 results and interpretation are documented in `reports/tda_phase2_comparison.md`. The research paper has not been updated with the new TDA findings.
 

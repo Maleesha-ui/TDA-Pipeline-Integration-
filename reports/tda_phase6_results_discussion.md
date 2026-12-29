@@ -78,7 +78,7 @@ The evidence is mixed, not a consistent TDA gain. XGBoost has a small pooled MAE
 
 ### Stability audit
 
-The Phase 3 audit tested 1,000 perturbed training windows in each of the five folds using that fold's saved training-only grid. All 5,000 sampled checks passed. The largest observed integrated-Betti feature-vector \(L_1\) change was `0.00163614`; the largest corresponding calculated bound was `0.01038231`. No finite \(H_1\) death exceeded the shared filtration cutoff; right-censored intervals were clipped at the grid endpoint for feature integration.
+The Phase 3 audit tested 1,000 perturbed training windows in each of the five folds using that fold's saved training-only grid. After correcting the aggregate bound to account for unmatched bars on both diagram sides, all 5,000 sampled checks passed again. The largest observed integrated-Betti feature-vector \(L_1\) change was `0.00163614`; the largest recalculated bound was `0.02076463`. No finite \(H_1\) death exceeded the shared filtration cutoff; right-censored intervals remain censored as persistence observations and are clipped to the grid endpoint only for finite-domain feature integration.
 
 This is finite numerical evidence for the implemented feature calculations under the stated input perturbations and filtration. It is not a proof of a general stability theorem, does not verify the supplied abstract's separate bound, and does not bound changes in predictions or forecast errors. Feature stability and forecast usefulness are distinct claims.
 

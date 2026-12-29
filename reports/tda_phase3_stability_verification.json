@@ -5,33 +5,103 @@
   "sample_windows_per_fold_requested": 1000,
   "sample_windows_total": 5000,
   "sample_selection": "deterministic evenly spaced sample over sorted, eligible training stock/session keys in each fold",
+  "sample_size_rationale": "1,000 per fold is an expanded finite-audit budget chosen for reproducible coverage at manageable runtime; it is not a statistical power calculation",
   "perturbation": {
     "distribution": "independent Uniform[-epsilon, +epsilon] per return",
     "epsilon": 0.0001,
+    "epsilon_rationale": "fixed numerical audit scale from config/tda.yaml; not estimated from market noise and not an optimized or theorem-prescribed value",
     "input_norm": "L-infinity on the 60-return input window",
-    "random_seed": 42
+    "random_seed": 42,
+    "scope": "random perturbations inside the configured L-infinity ball; not an adversarial or exhaustive perturbation search"
   },
   "feature_definition": {
     "embedding_dimension": 2,
     "delay": 1,
     "filtration": "Euclidean Vietoris-Rips H1 with each fold's saved training-only grid",
     "cutoff_rule": "same final grid edge passed as Ripser thresh and as the integration endpoint",
+    "common_filtration_interval": "[0,T], with T equal to the fold-specific final grid edge",
+    "grid_bins": 32,
+    "bin_boundaries": "a_k = k*T/m for k=0,...,m; fold-specific saved grid edges",
+    "feature_values": "raw, unnormalized integrals of beta_1 over each bin",
+    "right_censoring": "death=+infinity from the Ripser threshold is clipped to T when integrating the Betti curve",
     "feature_norm": "L1 of fixed-bin integrated Betti-1 vector",
-    "pair_count_rule": "max(number of H1 intervals in the two returned diagrams)"
+    "pair_count_rule": "max(number of returned H1 pairs); right-censored pairs are assigned death T in the capped-barcode interpretation",
+    "locked_test_rows_used": 0
+  },
+  "audit_bound_scale": "Each per-window calculated bound uses that window's realized maximum absolute return perturbation, which is no greater than configured epsilon.",
+  "observed_to_bound_ratio": {
+    "definition": "observed_feature_l1 / calculated_bound",
+    "interpretation": "descriptive summary of the sampled perturbations; it does not prove the bound for unsampled inputs",
+    "overall": {
+      "n": 5000,
+      "median": 0.04203557988360053,
+      "p90": 0.07627083354268524,
+      "p95": 0.08856510402636997,
+      "p99": 0.11658241116211704,
+      "maximum": 0.20101459297062002,
+      "exceedances_above_1": 0
+    },
+    "by_fold": {
+      "1": {
+        "n": 1000,
+        "median": 0.04176759063171641,
+        "p90": 0.0791350484633371,
+        "p95": 0.09202260207985115,
+        "p99": 0.11679681832010222,
+        "maximum": 0.17653135721184102,
+        "exceedances_above_1": 0
+      },
+      "2": {
+        "n": 1000,
+        "median": 0.042428719044365376,
+        "p90": 0.07644384148060497,
+        "p95": 0.08557784940951134,
+        "p99": 0.11471979300401419,
+        "maximum": 0.20101459297062002,
+        "exceedances_above_1": 0
+      },
+      "3": {
+        "n": 1000,
+        "median": 0.04117464078236448,
+        "p90": 0.07614013675088088,
+        "p95": 0.08857883151172893,
+        "p99": 0.12894567113328753,
+        "maximum": 0.16003633815068546,
+        "exceedances_above_1": 0
+      },
+      "4": {
+        "n": 1000,
+        "median": 0.04234808129834153,
+        "p90": 0.0757914206292838,
+        "p95": 0.08907501912714309,
+        "p99": 0.1097122101247212,
+        "maximum": 0.19734408873646594,
+        "exceedances_above_1": 0
+      },
+      "5": {
+        "n": 1000,
+        "median": 0.042944260468696246,
+        "p90": 0.07521019888525747,
+        "p95": 0.08550245957844396,
+        "p99": 0.11307918771160433,
+        "maximum": 0.14382875338681583,
+        "exceedances_above_1": 0
+      }
+    }
   },
   "bound_derivation": {
-    "step_1": "For a coordinate-wise delay embedding of dimension d and input L-infinity change at most epsilon, each embedded point moves at most sqrt(d)*epsilon in Euclidean norm.",
-    "step_2": "By the reverse triangle inequality, each corresponding Rips edge length changes by at most 2*sqrt(d)*epsilon.",
-    "step_3": "The Rips filtrations are therefore interleaved by that maximum edge-length distortion; persistence-diagram stability gives a matching with endpoint error bounded by the same delta.",
-    "step_4": "The L1 change of one matched interval indicator is at most |birth-birth_prime|+|death-death_prime| <= 2*delta. Fixed-bin integration and clipping to the shared [0,T] range cannot increase the L1 difference.",
-    "result": "With N=max(|D|,|D_prime|), including unmatched bars matched to the diagonal, the calculated feature bound is 2*N*delta = 4*N*sqrt(d)*epsilon.",
-    "scope_limit": "This bound is conditional on the stated coordinate-wise perturbation, Euclidean edge filtration, common truncation, persistence matching, and fixed-grid interval-integral feature. The finite sample audit is not a proof of the general theorem."
+    "step_1": "For a coordinate-wise delay embedding of dimension d and input L-infinity change at most epsilon, each embedded point moves at most eta=sqrt(d)*epsilon in Euclidean norm.",
+    "step_2": "By the reverse triangle inequality, each corresponding Rips edge length changes by at most delta_R=2*eta=2*sqrt(d)*epsilon.",
+    "step_3": "Cap every Rips edge weight at the common cutoff T. The cap min(weight,T) is 1-Lipschitz, so the capped filtrations retain edge distortion at most delta_R. They agree with the thresholded filtrations below T; at T every edge and hence the full simplex is present, so bars still alive are assigned death T. Apply persistence-diagram stability to these capped filtrations to obtain a matching with endpoint error at most delta_R.",
+    "step_4": "Let M be the number of matched pairs and U,U_prime the unmatched bars in the respective diagrams. Each matched pair contributes at most 2*delta_R; each unmatched bar has lifetime at most 2*delta_R by its diagonal match. Thus the Betti-curve L1 difference is at most 2*delta_R*(M+U+U_prime) = 2*delta_R*(|D|+|D_prime|-M) <= 4*N*delta_R, where N=max(|D|,|D_prime|). For bins I_k partitioning [0,T], the triangle inequality gives sum_k |integral_I_k(beta-beta_prime)| <= integral_0^T |beta-beta_prime|; raw bin integration therefore cannot increase the L1 difference.",
+    "result": "With N=max(|D|,|D_prime|), including bars matched to the diagonal on either side, the calculated feature bound is 4*N*delta_R = 8*N*eta = 8*N*sqrt(d)*epsilon. Here delta_R denotes edge/filtration shift; eta denotes embedded-point displacement. In each audit row, epsilon in this expression is replaced by that window's realized maximum absolute coordinate perturbation.",
+    "scope_limit": "This bound is conditional on the stated coordinate-wise perturbation, capped Euclidean edge filtration, persistence matching, and fixed-grid interval-integral feature. The finite sample audit is not a proof of the general theorem."
   },
   "literature": [
     {
       "citation": "Cohen-Steiner, D., Edelsbrunner, H., & Harer, J. (2007). Stability of Persistence Diagrams. Discrete & Computational Geometry, 37(1), 103-120.",
       "doi": "10.1007/s00454-006-1276-5",
-      "verification": "Bibliographic metadata verified via Crossref. The direct publisher full-text fetch was unavailable in this run; no theorem number is asserted."
+      "verification": "Bibliographic metadata verified via Crossref. Cited for the persistence-diagram stability principle only; the capped filtration and feature-vector derivation are stated here."
     },
     {
       "citation": "Ripser.py API documentation, ripser.ripser",
@@ -99,7 +169,7 @@
       "max_pairwise_distance_change_bound": 0.0002828391674903758,
       "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
       "max_observed_feature_l1": 0.0015206076204776764,
-      "max_calculated_bound": 0.01011563381875778,
+      "max_calculated_bound": 0.02023126763751556,
       "failures": [],
       "embedding_inequality_passed": true,
       "pairwise_distance_inequality_passed": true,
@@ -164,7 +234,7 @@
       "max_pairwise_distance_change_bound": 0.0002828391674903758,
       "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
       "max_observed_feature_l1": 0.0016361363232135773,
-      "max_calculated_bound": 0.010000680671697735,
+      "max_calculated_bound": 0.02000136134339547,
       "failures": [],
       "embedding_inequality_passed": true,
       "pairwise_distance_inequality_passed": true,
@@ -229,7 +299,7 @@
       "max_pairwise_distance_change_bound": 0.0002828391674903758,
       "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
       "max_observed_feature_l1": 0.0015556607395410538,
-      "max_calculated_bound": 0.009540151910186026,
+      "max_calculated_bound": 0.01908030382037205,
       "failures": [],
       "embedding_inequality_passed": true,
       "pairwise_distance_inequality_passed": true,
@@ -294,7 +364,7 @@
       "max_pairwise_distance_change_bound": 0.0002828391674903758,
       "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
       "max_observed_feature_l1": 0.0015181750059127808,
-      "max_calculated_bound": 0.009537711289349559,
+      "max_calculated_bound": 0.019075422578699118,
       "failures": [],
       "embedding_inequality_passed": true,
       "pairwise_distance_inequality_passed": true,
@@ -359,7 +429,7 @@
       "max_pairwise_distance_change_bound": 0.0002828391674903758,
       "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
       "max_observed_feature_l1": 0.0014373073354363441,
-      "max_calculated_bound": 0.010382314528262163,
+      "max_calculated_bound": 0.020764629056524327,
       "failures": [],
       "embedding_inequality_passed": true,
       "pairwise_distance_inequality_passed": true,
@@ -370,5 +440,5 @@
   "locked_test_partition_used": false,
   "locked_test_rows_used": 0,
   "sample_checks_file": "D:\\projects\\final-research-stock-temp-new\\reports\\tda_phase3_stability_samples.csv",
-  "elapsed_seconds": 12.24
+  "elapsed_seconds": 12.22
 }

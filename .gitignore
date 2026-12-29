@@ -46,3 +46,7 @@ stock-data/*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Word lock files
+~$*
+stability-tda/

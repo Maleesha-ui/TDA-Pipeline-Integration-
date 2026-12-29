@@ -14,10 +14,21 @@
     "embedding_dimension": 2,
     "windows_checked": 40,
     "passed": true,
-    "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
+    "bound_basis": "Correct partial-matching aggregate: matched and unmatched bars each contribute at most 2*delta_R, giving 2*delta_R*(|D|+|D_prime|-M) <= 4*N*delta_R = 8*N*sqrt(d)*epsilon. Per-window checks use the realized maximum coordinate perturbation; sampled checks are not a proof.",
     "max_observed_feature_l1": 0.0008046120055951178,
-    "max_calculated_bound": 0.00848129900961872,
-    "failures": []
+    "max_calculated_bound": 0.01696259801923744,
+    "failures": [],
+    "eligible_training_windows": 49792,
+    "sample_method": "evenly spaced over sorted eligible training stock/session keys",
+    "sampled_stocks": 20,
+    "diagram_valid_count": 40,
+    "finite_deaths_above_cutoff_count": 0,
+    "max_persistence_pairs": 15,
+    "max_right_censored_h1_pairs_per_window": 0,
+    "max_embedding_point_displacement": 0.0001402180557014257,
+    "max_embedding_point_displacement_bound": 0.00014135498349364533,
+    "max_pairwise_distance_change": 0.0002777900143455664,
+    "max_pairwise_distance_change_bound": 0.00028270996698729066
   },
   "test_partition_used": false
 }

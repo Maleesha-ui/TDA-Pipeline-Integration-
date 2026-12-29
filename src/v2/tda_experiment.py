@@ -71,7 +71,7 @@ def betti_curve_bin_integrals(
     diagram: np.ndarray,
     grid_edges: np.ndarray,
 ) -> np.ndarray:
-    """Integrate beta_1 over fixed filtration bins to form a stable vector."""
+    """Integrate beta_1 over fixed bins; clip right-censored deaths to the grid end."""
     edges = np.asarray(grid_edges, dtype=float)
     if edges.ndim != 1 or len(edges) < 2:
         raise ValueError("grid_edges must contain at least two values")
@@ -88,6 +88,7 @@ def betti_curve_bin_integrals(
     if np.any(bars[:, 1] < bars[:, 0]):
         raise ValueError("persistence deaths cannot precede births")
 
+    # Infinite deaths from Ripser's thresholded diagram remain alive to the last edge.
     lower = np.maximum(bars[:, 0, None], edges[:-1])
     upper = np.minimum(bars[:, 1, None], edges[1:])
     return np.maximum(upper - lower, 0.0).sum(axis=0)
@@ -316,15 +317,16 @@ def _stability_bound_check(
     """Apply a conservative bound to the fixed-bin integrated Betti features.
 
     An input sup-norm perturbation ε moves each embedded point by at most
-    √d ε; the Rips distance distortion is at most 2√d ε. The L1 change in
-    integrated interval features is bounded by twice that displacement per
-    matched persistence pair.
+    √d ε; the Rips distance distortion is at most 2√d ε. Matched bars each
+    contribute at most twice that distortion, and unmatched bars on either
+    side each contribute at most twice the distortion. With N the larger
+    diagram cardinality, the resulting feature bound is 8N√d ε.
     """
     base_features = betti_curve_bin_integrals(diagram, grid_edges)
     perturbed_features = betti_curve_bin_integrals(perturbed_diagram, grid_edges)
     observed_l1 = float(np.abs(base_features - perturbed_features).sum())
     n_pairs = max(len(diagram), len(perturbed_diagram))
-    bound = float(4.0 * n_pairs * max_input_delta * np.sqrt(dimension))
+    bound = float(8.0 * n_pairs * max_input_delta * np.sqrt(dimension))
     tolerance = max(1e-12, bound * 1e-8)
     result = {
         "observed_feature_l1": observed_l1,
@@ -1106,8 +1108,9 @@ def run_tda_experiment() -> Dict[str, Any]:
         "all_folds_passed": all(item["passed"] for item in stability_folds),
         "folds": stability_folds,
         "bound_basis": (
-            "conservative finite-window calculation using the Rips distance distortion "
-            "and L1 interval-integral bound; sampled checks are not a proof"
+            "partial-matching aggregate: matched and unmatched bars each contribute "
+            "at most 2*delta_R, giving 4*N*delta_R = 8*N*sqrt(d)*epsilon; "
+            "sampled checks are not a proof"
         ),
     }
     with open(STABILITY_PATH, "w", encoding="utf-8") as f:
