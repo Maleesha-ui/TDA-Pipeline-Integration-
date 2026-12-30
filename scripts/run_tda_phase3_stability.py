@@ -182,8 +182,8 @@ def run_phase3_stability_verification() -> Dict[str, Any]:
         "sample_windows_per_fold_requested": int(sample_settings["stability_sample_windows"]),
         "sample_windows_total": int(len(checks_df)),
         "sample_selection": (
-            "deterministic evenly spaced sample over sorted, eligible training "
-            "stock/session keys in each fold"
+            "random sample without replacement over eligible training "
+            "stock/session keys in each fold (numpy default_rng seed 42)"
         ),
         "sample_size_rationale": (
             "1,000 per fold is an expanded finite-audit budget chosen for "

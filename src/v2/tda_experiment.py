@@ -386,7 +386,15 @@ def run_stability_audit(
         raise ValueError("no complete training windows are available for stability audit")
 
     sample_count = min(int(settings["stability_sample_windows"]), len(candidates))
-    sample_indices = np.linspace(0, len(candidates) - 1, sample_count, dtype=int)
+    if str(settings.get("stability_sample_method", "evenly_spaced")).lower() == "random":
+        selection_rng = np.random.default_rng(SEED)
+        sample_indices = np.sort(
+            selection_rng.choice(len(candidates), size=sample_count, replace=False)
+        )
+        sample_method = "random without replacement over eligible training stock/session keys (seed 42)"
+    else:
+        sample_indices = np.linspace(0, len(candidates) - 1, sample_count, dtype=int)
+        sample_method = "evenly spaced over sorted eligible training stock/session keys"
     epsilon = float(settings["stability_epsilon"])
     dimension = int(settings["embedding_dimension"])
     delay = int(settings["delay"])
@@ -454,7 +462,7 @@ def run_stability_audit(
         "embedding_dimension": dimension,
         "windows_checked": len(checks),
         "eligible_training_windows": len(candidates),
-        "sample_method": "evenly spaced over sorted eligible training stock/session keys",
+        "sample_method": sample_method,
         "sampled_stocks": len({c["stock_symbol"] for c in checks}),
         "passed": not failures,
         "diagram_valid_count": sum(c["diagram_valid"] for c in checks),

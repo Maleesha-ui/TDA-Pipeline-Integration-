@@ -10,6 +10,7 @@ grid_fit_stride: 63
 n_jobs: 4
 stability_epsilon: 0.0001
 stability_sample_windows: 40
+stability_sample_method: random
 nystroem_components: 128
 primary_horizon: 5
 bootstrap_replicates: 1000

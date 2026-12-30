@@ -8,8 +8,9 @@ exact fold-specific filtration grids saved by Phase 2 were used. No locked
 
 ## What was checked
 
-For each fold, the audit selected 1,000 evenly spaced keys from its sorted,
-continuous-window training candidates, then perturbed every input return
+For each fold, the audit selected 1,000 keys uniformly at random without
+replacement from its eligible continuous-window training candidates
+(seed 42), then perturbed every input return
 independently by a value in `[-epsilon, +epsilon]`, with
 `epsilon = 0.0001`. The embedding, H1 diagram, and Betti-bin features were
 recomputed for each perturbed window using that fold's saved grid maximum as
@@ -17,19 +18,20 @@ the Ripser cutoff and the integration endpoint.
 
 | Fold | Eligible training windows | Sampled | Grid maximum | Max feature L1 change | Max calculated bound | Max point displacement / bound | Max edge change / bound | Max pair count | Max right-censored pairs/window |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 20,944 | 1,000 | 0.19497950 | 0.00152061 | 0.02023127 | 0.000141080 / 0.000141420 | 0.000273648 / 0.000282839 | 18 | 0 |
-| 2 | 28,238 | 1,000 | 0.18379887 | 0.00163614 | 0.02000136 | 0.000141080 / 0.000141420 | 0.000272628 / 0.000282839 | 18 | 0 |
-| 3 | 34,845 | 1,000 | 0.17338605 | 0.00155566 | 0.01908030 | 0.000141080 / 0.000141420 | 0.000272590 / 0.000282839 | 18 | 0 |
-| 4 | 41,320 | 1,000 | 0.16797628 | 0.00151818 | 0.01907542 | 0.000141080 / 0.000141420 | 0.000271406 / 0.000282839 | 17 | 2 |
-| 5 | 49,792 | 1,000 | 0.18117451 | 0.00143731 | 0.02076463 | 0.000141080 / 0.000141420 | 0.000274690 / 0.000282839 | 19 | 2 |
+| 1 | 20,944 | 1,000 | 0.19497950 | 0.00149654 | 0.02252240 | 0.000141080 / 0.000141420 | 0.000273811 / 0.000282839 | 20 | 0 |
+| 2 | 28,238 | 1,000 | 0.18379887 | 0.00148178 | 0.01916867 | 0.000141080 / 0.000141420 | 0.000275643 / 0.000282839 | 17 | 0 |
+| 3 | 34,845 | 1,000 | 0.17338605 | 0.00134442 | 0.02016479 | 0.000141080 / 0.000141420 | 0.000274358 / 0.000282839 | 18 | 0 |
+| 4 | 41,320 | 1,000 | 0.16797628 | 0.00149193 | 0.02116469 | 0.000141080 / 0.000141420 | 0.000276718 / 0.000282839 | 19 | 0 |
+| 5 | 49,792 | 1,000 | 0.18117451 | 0.00168605 | 0.02363787 | 0.000141080 / 0.000141420 | 0.000274891 / 0.000282839 | 21 | 0 |
 
 **Results:** 5,000/5,000 checks passed. All embedded-point and pairwise-edge
 inequalities passed; all 10,000 base/perturbed H1 diagrams passed the cutoff
-checks; no finite death exceeded its fold cutoff. Some truncated diagrams
-contained right-censored intervals with infinite reported death, which are
-integrated only through the shared final grid edge. The largest observed
-feature-vector L1 change was `0.00163614`, below the largest recalculated
-bound, `0.02076463`.
+checks; no finite death exceeded its fold cutoff, and no sampled window
+contained a right-censored interval. Right-censored handling remains part of
+the feature definition: infinite reported deaths would be integrated only
+through the shared final grid edge. The largest observed
+feature-vector L1 change was `0.00168605`, below the largest recalculated
+bound, `0.02363787`.
 
 ### Observed-to-bound ratios
 
@@ -41,15 +43,15 @@ configured maximum.
 
 | Statistic | Observed/bound ratio |
 |---|---:|
-| Median | 0.0420 |
-| 90th percentile | 0.0763 |
-| 95th percentile | 0.0886 |
-| 99th percentile | 0.1166 |
-| Maximum | 0.2010 |
+| Median | 0.0411 |
+| 90th percentile | 0.0747 |
+| 95th percentile | 0.0857 |
+| 99th percentile | 0.1162 |
+| Maximum | 0.2024 |
 | Bound violations | 0 / 5,000 |
 
-The per-fold medians ranged from `0.0412` to `0.0429`, and per-fold maxima
-ranged from `0.1438` to `0.2010`. Ratios are recomputed against the corrected
+The per-fold medians ranged from `0.0402` to `0.0427`, and per-fold maxima
+ranged from `0.1422` to `0.2024`. Ratios are recomputed against the corrected
 per-window bound and are also included in the sample CSV. These statistics
 describe the finite audited cases; they do not establish the inequality for
 unsampled windows.
@@ -59,11 +61,9 @@ unsampled windows.
 The Phase 3 configuration expanded the earlier 40-window-per-fold check to
 1,000 windows per fold. This is a finite audit budget selected to broaden
 reproducible coverage while keeping the run practical; it is not a statistical
-power calculation. The keys were chosen at evenly spaced positions in each
-fold's sorted eligible training stock/session candidates. This spans the
-ordered candidate list deterministically; it is not a random sample of the
-training-window population. The observed audit covered 19 or 20 stocks per
-fold.
+power calculation. The keys were drawn uniformly at random without
+replacement from each fold's eligible training stock/session candidates using
+a fixed seed (42). The observed audit covered 19 or 20 stocks per fold.
 
 The configured `epsilon = 0.0001` is a fixed numerical perturbation scale, not
 a value estimated from market noise, selected by optimization, or prescribed
@@ -202,8 +202,8 @@ The command reads the Phase 2 saved grids and writes:
   feature-bound checks. Ratios in this report are computed from these saved
   per-window measurements.
 
-The sample is deterministic (seed 42 and evenly spaced eligible training
-keys). Each fold covers 19 or 20 selected stocks. Runtime is omitted from this
+The sample is random without replacement (seed 42) over eligible training
+keys in each fold. Each fold covers 19 or 20 selected stocks. Runtime is omitted from this
 narrative because it is environment dependent; the machine-specific timing is
 retained in the generated JSON.
 
