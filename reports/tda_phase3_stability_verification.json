@@ -1,10 +1,10 @@
 {
   "phase": 3,
   "status": "complete",
-  "source_phase2_config_hash": "0a09396826327568",
+  "source_phase2_config_hash": "427ef5132eb76bfe",
   "sample_windows_per_fold_requested": 1000,
   "sample_windows_total": 5000,
-  "sample_selection": "deterministic evenly spaced sample over sorted, eligible training stock/session keys in each fold",
+  "sample_selection": "random sample without replacement over eligible training stock/session keys in each fold (numpy default_rng seed 42)",
   "sample_size_rationale": "1,000 per fold is an expanded finite-audit budget chosen for reproducible coverage at manageable runtime; it is not a statistical power calculation",
   "perturbation": {
     "distribution": "independent Uniform[-epsilon, +epsilon] per return",
@@ -440,5 +440,5 @@
   "locked_test_partition_used": false,
   "locked_test_rows_used": 0,
   "sample_checks_file": "D:\\projects\\final-research-stock-temp-new\\reports\\tda_phase3_stability_samples.csv",
-  "elapsed_seconds": 14.63
+  "elapsed_seconds": 23.26
 }

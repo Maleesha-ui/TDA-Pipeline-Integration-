@@ -1,9 +1,9 @@
 {
   "run_metadata": {
-    "execution_timestamp": "2026-11-26T00:48:22",
-    "git_commit": "2eec963",
-    "config_hash": "fd6b569a289b4944",
-    "elapsed_seconds": 231.46,
+    "execution_timestamp": "2026-12-31T18:04:45",
+    "git_commit": "dfaa7e3",
+    "config_hash": "7c70a7e5a5ded88e",
+    "elapsed_seconds": 7502.58,
     "test_set_executed_once": true,
     "academic_disclaimer": "Academic research prototype only. Not investment advice."
   },
@@ -70,8 +70,8 @@
         "n_obs": 20785,
         "n_events": 138,
         "caar_pct": -0.2526,
-        "p_bmp_fdr": 0.35784,
-        "p_cluster_fdr": 0.31665,
+        "p_bmp_fdr": 0.3781,
+        "p_cluster_fdr": 0.31185,
         "p_placebo_fdr": 0.61149
       },
       {
@@ -80,9 +80,9 @@
         "n_obs": 9447,
         "n_events": 63,
         "caar_pct": -0.119,
-        "p_bmp_fdr": 0.38342,
-        "p_cluster_fdr": 0.6713,
-        "p_placebo_fdr": 0.80973
+        "p_bmp_fdr": 0.41081,
+        "p_cluster_fdr": 0.66575,
+        "p_placebo_fdr": 0.82168
       },
       {
         "slice_group": "CATEGORY",
@@ -90,8 +90,8 @@
         "n_obs": 5671,
         "n_events": 34,
         "caar_pct": -0.3488,
-        "p_bmp_fdr": 0.02479,
-        "p_cluster_fdr": 0.43281,
+        "p_bmp_fdr": 0.0267,
+        "p_cluster_fdr": 0.40846,
         "p_placebo_fdr": 0.67462
       },
       {
@@ -100,9 +100,9 @@
         "n_obs": 5667,
         "n_events": 41,
         "caar_pct": -0.379,
-        "p_bmp_fdr": 0.38342,
-        "p_cluster_fdr": 0.43527,
-        "p_placebo_fdr": 0.58015
+        "p_bmp_fdr": 0.41081,
+        "p_cluster_fdr": 0.40846,
+        "p_placebo_fdr": 0.56437
       },
       {
         "slice_group": "ELECTION_TYPE",
@@ -110,8 +110,8 @@
         "n_obs": 1674,
         "n_events": 10,
         "caar_pct": -0.7011,
-        "p_bmp_fdr": 0.02275,
-        "p_cluster_fdr": 0.43527,
+        "p_bmp_fdr": 0.02457,
+        "p_cluster_fdr": 0.40846,
         "p_placebo_fdr": 0.61149
       },
       {
@@ -131,8 +131,8 @@
         "n_events": 10,
         "caar_pct": -1.1355,
         "p_bmp_fdr": 0.0,
-        "p_cluster_fdr": 0.43281,
-        "p_placebo_fdr": 0.54493
+        "p_cluster_fdr": 0.40846,
+        "p_placebo_fdr": 0.54947
       },
       {
         "slice_group": "ELECTION_TYPE",
@@ -140,19 +140,19 @@
         "n_obs": 834,
         "n_events": 6,
         "caar_pct": -0.5888,
-        "p_bmp_fdr": 0.38148,
-        "p_cluster_fdr": 0.43281,
+        "p_bmp_fdr": 0.40973,
+        "p_cluster_fdr": 0.40846,
         "p_placebo_fdr": 0.61149
       },
       {
         "slice_group": "ELECTION_STAGE",
         "slice_name": "Polling_Result",
-        "n_obs": 3725,
-        "n_events": 26,
-        "caar_pct": -0.6064,
-        "p_bmp_fdr": 0.02166,
-        "p_cluster_fdr": 0.31665,
-        "p_placebo_fdr": 0.513
+        "n_obs": 3901,
+        "n_events": 27,
+        "caar_pct": -0.5569,
+        "p_bmp_fdr": 0.05167,
+        "p_cluster_fdr": 0.31185,
+        "p_placebo_fdr": 0.54947
       },
       {
         "slice_group": "ELECTION_STAGE",
@@ -161,18 +161,18 @@
         "n_events": 10,
         "caar_pct": -1.0692,
         "p_bmp_fdr": 0.0,
-        "p_cluster_fdr": 0.43281,
+        "p_cluster_fdr": 0.40846,
         "p_placebo_fdr": 0.3744
       },
       {
         "slice_group": "ELECTION_STAGE",
         "slice_name": "Crisis_Ruling",
-        "n_obs": 314,
-        "n_events": 3,
-        "caar_pct": 0.2955,
-        "p_bmp_fdr": 0.2844,
-        "p_cluster_fdr": 0.58049,
-        "p_placebo_fdr": 0.80973
+        "n_obs": 138,
+        "n_events": 2,
+        "caar_pct": 0.0442,
+        "p_bmp_fdr": 0.76267,
+        "p_cluster_fdr": NaN,
+        "p_placebo_fdr": 0.82168
       },
       {
         "slice_group": "ELECTION_STAGE",
@@ -182,7 +182,7 @@
         "caar_pct": 3.4885,
         "p_bmp_fdr": 0.0,
         "p_cluster_fdr": NaN,
-        "p_placebo_fdr": 0.2376
+        "p_placebo_fdr": 0.20674
       }
     ]
   },
@@ -350,7 +350,7 @@
   "modeling_and_validation": {
     "champion_model": "Ensemble_XGBoost_HistGB",
     "frozen_config": {
-      "frozen_timestamp": "2026-11-26T00:41:46",
+      "frozen_timestamp": "2026-12-31T15:58:37",
       "primary_horizon": 5,
       "champion_model": "Ensemble_XGBoost_HistGB",
       "top1_single_model": "XGBoost",
@@ -4166,7 +4166,7 @@
         "feature": "aspi_sma_dist_20",
         "perm_imp_mean": 5.624499140622114e-06,
         "perm_imp_fold_std": 3.9875007999673e-06,
-        "mean_abs_shap": 0.002350608818233013
+        "mean_abs_shap": 0.0023506085854023695
       },
       {
         "feature": "mkt_per_chg_20",
@@ -4184,7 +4184,7 @@
         "feature": "sp_sl20_ret_5",
         "perm_imp_mean": 3.0200180909660416e-06,
         "perm_imp_fold_std": 2.624479772897058e-06,
-        "mean_abs_shap": 0.001320259994827211
+        "mean_abs_shap": 0.001320259878411889
       },
       {
         "feature": "mkt_pbv",
@@ -4208,7 +4208,7 @@
         "feature": "pol_days_since",
         "perm_imp_mean": 2.8214739345957794e-07,
         "perm_imp_fold_std": 1.032401465312026e-06,
-        "mean_abs_shap": 0.0005222361069172621
+        "mean_abs_shap": 0.0005222360487096012
       },
       {
         "feature": "aspi_sp20_spread_5",

@@ -1,5 +1,5 @@
 {
-  "frozen_timestamp": "2026-11-26T00:41:46",
+  "frozen_timestamp": "2026-12-31T15:58:37",
   "primary_horizon": 5,
   "champion_model": "Ensemble_XGBoost_HistGB",
   "top1_single_model": "XGBoost",

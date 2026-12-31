@@ -1,7 +1,7 @@
 {
   "phase": 4,
   "gate": "GATE_04_EVENT_STUDY",
-  "elapsed_seconds": 94.26,
+  "elapsed_seconds": 70.27,
   "usable_stock_event_obs": 22261,
   "events_evaluated": 138,
   "clusters_evaluated": 128,
@@ -15,8 +15,8 @@
       "n_obs": 20785,
       "n_events": 138,
       "caar_pct": -0.2526,
-      "p_bmp_fdr": 0.35784,
-      "p_cluster_fdr": 0.31665,
+      "p_bmp_fdr": 0.3781,
+      "p_cluster_fdr": 0.31185,
       "p_placebo_fdr": 0.61149
     },
     {
@@ -25,9 +25,9 @@
       "n_obs": 9447,
       "n_events": 63,
       "caar_pct": -0.119,
-      "p_bmp_fdr": 0.38342,
-      "p_cluster_fdr": 0.6713,
-      "p_placebo_fdr": 0.80973
+      "p_bmp_fdr": 0.41081,
+      "p_cluster_fdr": 0.66575,
+      "p_placebo_fdr": 0.82168
     },
     {
       "slice_group": "CATEGORY",
@@ -35,8 +35,8 @@
       "n_obs": 5671,
       "n_events": 34,
       "caar_pct": -0.3488,
-      "p_bmp_fdr": 0.02479,
-      "p_cluster_fdr": 0.43281,
+      "p_bmp_fdr": 0.0267,
+      "p_cluster_fdr": 0.40846,
       "p_placebo_fdr": 0.67462
     },
     {
@@ -45,9 +45,9 @@
       "n_obs": 5667,
       "n_events": 41,
       "caar_pct": -0.379,
-      "p_bmp_fdr": 0.38342,
-      "p_cluster_fdr": 0.43527,
-      "p_placebo_fdr": 0.58015
+      "p_bmp_fdr": 0.41081,
+      "p_cluster_fdr": 0.40846,
+      "p_placebo_fdr": 0.56437
     },
     {
       "slice_group": "ELECTION_TYPE",
@@ -55,8 +55,8 @@
       "n_obs": 1674,
       "n_events": 10,
       "caar_pct": -0.7011,
-      "p_bmp_fdr": 0.02275,
-      "p_cluster_fdr": 0.43527,
+      "p_bmp_fdr": 0.02457,
+      "p_cluster_fdr": 0.40846,
       "p_placebo_fdr": 0.61149
     },
     {
@@ -76,8 +76,8 @@
       "n_events": 10,
       "caar_pct": -1.1355,
       "p_bmp_fdr": 0.0,
-      "p_cluster_fdr": 0.43281,
-      "p_placebo_fdr": 0.54493
+      "p_cluster_fdr": 0.40846,
+      "p_placebo_fdr": 0.54947
     },
     {
       "slice_group": "ELECTION_TYPE",
@@ -85,19 +85,19 @@
       "n_obs": 834,
       "n_events": 6,
       "caar_pct": -0.5888,
-      "p_bmp_fdr": 0.38148,
-      "p_cluster_fdr": 0.43281,
+      "p_bmp_fdr": 0.40973,
+      "p_cluster_fdr": 0.40846,
       "p_placebo_fdr": 0.61149
     },
     {
       "slice_group": "ELECTION_STAGE",
       "slice_name": "Polling_Result",
-      "n_obs": 3725,
-      "n_events": 26,
-      "caar_pct": -0.6064,
-      "p_bmp_fdr": 0.02166,
-      "p_cluster_fdr": 0.31665,
-      "p_placebo_fdr": 0.513
+      "n_obs": 3901,
+      "n_events": 27,
+      "caar_pct": -0.5569,
+      "p_bmp_fdr": 0.05167,
+      "p_cluster_fdr": 0.31185,
+      "p_placebo_fdr": 0.54947
     },
     {
       "slice_group": "ELECTION_STAGE",
@@ -106,18 +106,18 @@
       "n_events": 10,
       "caar_pct": -1.0692,
       "p_bmp_fdr": 0.0,
-      "p_cluster_fdr": 0.43281,
+      "p_cluster_fdr": 0.40846,
       "p_placebo_fdr": 0.3744
     },
     {
       "slice_group": "ELECTION_STAGE",
       "slice_name": "Crisis_Ruling",
-      "n_obs": 314,
-      "n_events": 3,
-      "caar_pct": 0.2955,
-      "p_bmp_fdr": 0.2844,
-      "p_cluster_fdr": 0.58049,
-      "p_placebo_fdr": 0.80973
+      "n_obs": 138,
+      "n_events": 2,
+      "caar_pct": 0.0442,
+      "p_bmp_fdr": 0.76267,
+      "p_cluster_fdr": NaN,
+      "p_placebo_fdr": 0.82168
     },
     {
       "slice_group": "ELECTION_STAGE",
@@ -127,7 +127,7 @@
       "caar_pct": 3.4885,
       "p_bmp_fdr": 0.0,
       "p_cluster_fdr": NaN,
-      "p_placebo_fdr": 0.2376
+      "p_placebo_fdr": 0.20674
     }
   ]
 }

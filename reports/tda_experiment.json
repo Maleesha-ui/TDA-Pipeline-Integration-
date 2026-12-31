@@ -1,6 +1,6 @@
 {
   "experiment": "CSE v2 Set_C_Full versus Set_C_Full plus TDA Betti features",
-  "config_hash": "0a09396826327568",
+  "config_hash": "427ef5132eb76bfe",
   "settings": {
     "window_observations": 60,
     "embedding_dimension": 2,
@@ -11,10 +11,12 @@
     "n_jobs": 4,
     "stability_epsilon": 0.0001,
     "stability_sample_windows": 40,
+    "stability_sample_method": "random",
     "nystroem_components": 128,
     "primary_horizon": 5,
     "bootstrap_replicates": 1000,
-    "bootstrap_block_sessions": 20
+    "bootstrap_block_sessions": 20,
+    "phase3_stability_sample_windows": 1000
   },
   "models": {
     "LinearRegression": {
@@ -278,7 +280,7 @@
       "bootstrap_block_sessions": 20,
       "paired_delta_ci95": {
         "mae_delta": [
-          -0.0002394000178777613,
+          -0.0002394000178777732,
           5.55115916469263e-05
         ],
         "rmse_delta": [
@@ -287,7 +289,7 @@
         ],
         "oos_r2_delta": [
           -0.003447325691257738,
-          0.010319546716413504
+          0.010319546716413216
         ],
         "directional_accuracy_delta_pct": [
           -2.6433418838748572,
@@ -1027,7 +1029,7 @@
       "base_metrics": {
         "mae": 0.025654936806896338,
         "rmse": 0.03802901139594782,
-        "oos_r2_vs_train_mean": 0.00723207074648935,
+        "oos_r2_vs_train_mean": 0.007232070746489239,
         "directional_accuracy_pct": 55.95940200246879
       },
       "tda_metrics": {
@@ -1039,7 +1041,7 @@
       "paired_delta_tda_minus_base": {
         "mae": 7.941070774397652e-06,
         "rmse": -7.208420102626512e-05,
-        "oos_r2": 0.003760027223452145,
+        "oos_r2": 0.003760027223452256,
         "directional_accuracy_pct": -3.4426004663283436
       },
       "ci_method": "paired moving-block bootstrap over origin dates, stratified by fold",
@@ -1049,11 +1051,11 @@
       "paired_delta_ci95": {
         "mae_delta": [
           -0.00039939733277885846,
-          0.000339912306972943
+          0.0003399123069729429
         ],
         "rmse_delta": [
           -0.0004056942118297097,
-          0.0002514189495563777
+          0.0002514189495563779
         ],
         "oos_r2_delta": [
           -0.013520557863317635,
@@ -1100,7 +1102,7 @@
           0.0002451718271252805
         ],
         "rmse_delta": [
-          -0.0011196711622432625,
+          -0.0011196711622432623,
           0.00015208561388971
         ],
         "oos_r2_delta": [
@@ -1196,12 +1198,12 @@
           -8.494059715074818e-06
         ],
         "rmse_delta": [
-          -0.000675594128299168,
+          -0.0006755941282991816,
           9.247702874225372e-05
         ],
         "oos_r2_delta": [
-          -0.0027074623677166066,
-          0.019203652123490053
+          -0.002707462367716602,
+          0.019203652123490365
         ],
         "directional_accuracy_delta_pct": [
           -0.7422286899107317,
@@ -1240,15 +1242,15 @@
       "bootstrap_block_sessions": 20,
       "paired_delta_ci95": {
         "mae_delta": [
-          -0.0002537263192408577,
-          0.0003146222774399668
+          -0.00025372631924085756,
+          0.000314622277439967
         ],
         "rmse_delta": [
           -0.00010968328570604632,
-          0.0005012800749957077
+          0.0005012800749957209
         ],
         "oos_r2_delta": [
-          -0.01354659385888762,
+          -0.013546593858887743,
           0.0034023679992260737
         ],
         "directional_accuracy_delta_pct": [
@@ -1292,12 +1294,12 @@
           0.0006586303101363356
         ],
         "rmse_delta": [
-          -0.00021022006500350554,
+          -0.0002102200650035059,
           0.0008206006687198804
         ],
         "oos_r2_delta": [
-          -0.017968662700341198,
-          0.005815398714267567
+          -0.01796866270034121,
+          0.0058153987142675724
         ],
         "directional_accuracy_delta_pct": [
           -0.802694981248837,
@@ -1337,15 +1339,15 @@
       "paired_delta_ci95": {
         "mae_delta": [
           -0.00023641978379988294,
-          0.00012199468851523011
+          0.00012199468851523029
         ],
         "rmse_delta": [
           -0.00014978290531251145,
-          0.00027684261320206174
+          0.0002768426132020616
         ],
         "oos_r2_delta": [
           -0.009589773156325126,
-          0.006272419634707128
+          0.006272419634707121
         ],
         "directional_accuracy_delta_pct": [
           -0.23658140686572315,
@@ -1743,22 +1745,22 @@
         "epsilon": 0.0001,
         "embedding_dimension": 2,
         "windows_checked": 40,
-        "passed": true,
-        "bound_basis": "Correct partial-matching aggregate: matched and unmatched bars each contribute at most 2*delta_R, giving 2*delta_R*(|D|+|D_prime|-M) <= 4*N*delta_R = 8*N*sqrt(d)*epsilon. Per-window checks use the realized maximum coordinate perturbation; sampled checks are not a proof.",
-        "max_observed_feature_l1": 0.001004423014819622,
-        "max_calculated_bound": 0.014539245274023139,
-        "failures": [],
         "eligible_training_windows": 20944,
-        "sample_method": "evenly spaced over sorted eligible training stock/session keys",
-        "sampled_stocks": 18,
+        "sample_method": "random without replacement over eligible training stock/session keys (seed 42)",
+        "sampled_stocks": 15,
+        "passed": true,
         "diagram_valid_count": 40,
         "finite_deaths_above_cutoff_count": 0,
-        "max_persistence_pairs": 13,
+        "max_persistence_pairs": 16,
         "max_right_censored_h1_pairs_per_window": 0,
-        "max_embedding_point_displacement": 0.0001402180557014257,
-        "max_embedding_point_displacement_bound": 0.0001413549834936441,
-        "max_pairwise_distance_change": 0.00025940691778801594,
-        "max_pairwise_distance_change_bound": 0.0002827099669872882
+        "max_embedding_point_displacement": 0.00014021805570143183,
+        "max_embedding_point_displacement_bound": 0.00014135498349364533,
+        "max_pairwise_distance_change": 0.0002776112879581405,
+        "max_pairwise_distance_change_bound": 0.00028270996698729066,
+        "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
+        "max_observed_feature_l1": 0.0011623036116361618,
+        "max_calculated_bound": 0.016675029223144875,
+        "failures": []
       },
       {
         "fold_id": 2,
@@ -1807,22 +1809,22 @@
         "epsilon": 0.0001,
         "embedding_dimension": 2,
         "windows_checked": 40,
-        "passed": true,
-        "bound_basis": "Correct partial-matching aggregate: matched and unmatched bars each contribute at most 2*delta_R, giving 2*delta_R*(|D|+|D_prime|-M) <= 4*N*delta_R = 8*N*sqrt(d)*epsilon. Per-window checks use the realized maximum coordinate perturbation; sampled checks are not a proof.",
-        "max_observed_feature_l1": 0.001113669015467167,
-        "max_calculated_bound": 0.01869722271953294,
-        "failures": [],
         "eligible_training_windows": 28238,
-        "sample_method": "evenly spaced over sorted eligible training stock/session keys",
-        "sampled_stocks": 19,
+        "sample_method": "random without replacement over eligible training stock/session keys (seed 42)",
+        "sampled_stocks": 16,
+        "passed": true,
         "diagram_valid_count": 40,
         "finite_deaths_above_cutoff_count": 0,
-        "max_persistence_pairs": 17,
+        "max_persistence_pairs": 15,
         "max_right_censored_h1_pairs_per_window": 0,
-        "max_embedding_point_displacement": 0.0001402180557014269,
-        "max_embedding_point_displacement_bound": 0.0001413549834936449,
-        "max_pairwise_distance_change": 0.0002594072120100234,
-        "max_pairwise_distance_change_bound": 0.0002827099669872898
+        "max_embedding_point_displacement": 0.00014021805570142202,
+        "max_embedding_point_displacement_bound": 0.00014135498349364533,
+        "max_pairwise_distance_change": 0.00026103599616849466,
+        "max_pairwise_distance_change_bound": 0.00028270996698729066,
+        "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
+        "max_observed_feature_l1": 0.0014108427567407489,
+        "max_calculated_bound": 0.016393128202519258,
+        "failures": []
       },
       {
         "fold_id": 3,
@@ -1871,22 +1873,22 @@
         "epsilon": 0.0001,
         "embedding_dimension": 2,
         "windows_checked": 40,
-        "passed": true,
-        "bound_basis": "Correct partial-matching aggregate: matched and unmatched bars each contribute at most 2*delta_R, giving 2*delta_R*(|D|+|D_prime|-M) <= 4*N*delta_R = 8*N*sqrt(d)*epsilon. Per-window checks use the realized maximum coordinate perturbation; sampled checks are not a proof.",
-        "max_observed_feature_l1": 0.001193748517835047,
-        "max_calculated_bound": 0.019198866465569498,
-        "failures": [],
         "eligible_training_windows": 34845,
-        "sample_method": "evenly spaced over sorted eligible training stock/session keys",
-        "sampled_stocks": 20,
+        "sample_method": "random without replacement over eligible training stock/session keys (seed 42)",
+        "sampled_stocks": 17,
+        "passed": true,
         "diagram_valid_count": 40,
         "finite_deaths_above_cutoff_count": 0,
-        "max_persistence_pairs": 17,
+        "max_persistence_pairs": 16,
         "max_right_censored_h1_pairs_per_window": 0,
-        "max_embedding_point_displacement": 0.00014021805570142509,
+        "max_embedding_point_displacement": 0.0001402180557014263,
         "max_embedding_point_displacement_bound": 0.00014135498349364655,
-        "max_pairwise_distance_change": 0.0002727567371188233,
-        "max_pairwise_distance_change_bound": 0.0002827099669872931
+        "max_pairwise_distance_change": 0.00025914751576074004,
+        "max_pairwise_distance_change_bound": 0.0002827099669872931,
+        "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
+        "max_observed_feature_l1": 0.0007638904280611314,
+        "max_calculated_bound": 0.01809343788718676,
+        "failures": []
       },
       {
         "fold_id": 4,
@@ -1935,22 +1937,22 @@
         "epsilon": 0.0001,
         "embedding_dimension": 2,
         "windows_checked": 40,
-        "passed": true,
-        "bound_basis": "Correct partial-matching aggregate: matched and unmatched bars each contribute at most 2*delta_R, giving 2*delta_R*(|D|+|D_prime|-M) <= 4*N*delta_R = 8*N*sqrt(d)*epsilon. Per-window checks use the realized maximum coordinate perturbation; sampled checks are not a proof.",
-        "max_observed_feature_l1": 0.0012819320755231706,
-        "max_calculated_bound": 0.017825899532002986,
-        "failures": [],
         "eligible_training_windows": 41320,
-        "sample_method": "evenly spaced over sorted eligible training stock/session keys",
-        "sampled_stocks": 20,
+        "sample_method": "random without replacement over eligible training stock/session keys (seed 42)",
+        "sampled_stocks": 16,
+        "passed": true,
         "diagram_valid_count": 40,
         "finite_deaths_above_cutoff_count": 0,
-        "max_persistence_pairs": 16,
+        "max_persistence_pairs": 15,
         "max_right_censored_h1_pairs_per_window": 0,
-        "max_embedding_point_displacement": 0.00014021805570142693,
-        "max_embedding_point_displacement_bound": 0.00014135498349364655,
-        "max_pairwise_distance_change": 0.00025561081881453687,
-        "max_pairwise_distance_change_bound": 0.0002827099669872931
+        "max_embedding_point_displacement": 0.0001402180557014257,
+        "max_embedding_point_displacement_bound": 0.0001413549834936449,
+        "max_pairwise_distance_change": 0.0002574696484496791,
+        "max_pairwise_distance_change_bound": 0.0002827099669872898,
+        "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
+        "max_observed_feature_l1": 0.0011479135137051344,
+        "max_calculated_bound": 0.016784799274662334,
+        "failures": []
       },
       {
         "fold_id": 5,
@@ -1999,25 +2001,25 @@
         "epsilon": 0.0001,
         "embedding_dimension": 2,
         "windows_checked": 40,
-        "passed": true,
-        "bound_basis": "Correct partial-matching aggregate: matched and unmatched bars each contribute at most 2*delta_R, giving 2*delta_R*(|D|+|D_prime|-M) <= 4*N*delta_R = 8*N*sqrt(d)*epsilon. Per-window checks use the realized maximum coordinate perturbation; sampled checks are not a proof.",
-        "max_observed_feature_l1": 0.0008046120055951178,
-        "max_calculated_bound": 0.01696259801923744,
-        "failures": [],
         "eligible_training_windows": 49792,
-        "sample_method": "evenly spaced over sorted eligible training stock/session keys",
-        "sampled_stocks": 20,
+        "sample_method": "random without replacement over eligible training stock/session keys (seed 42)",
+        "sampled_stocks": 17,
+        "passed": true,
         "diagram_valid_count": 40,
         "finite_deaths_above_cutoff_count": 0,
         "max_persistence_pairs": 15,
         "max_right_censored_h1_pairs_per_window": 0,
-        "max_embedding_point_displacement": 0.0001402180557014257,
-        "max_embedding_point_displacement_bound": 0.00014135498349364533,
-        "max_pairwise_distance_change": 0.0002777900143455664,
-        "max_pairwise_distance_change_bound": 0.00028270996698729066
+        "max_embedding_point_displacement": 0.0001402180557014263,
+        "max_embedding_point_displacement_bound": 0.0001413549834936441,
+        "max_pairwise_distance_change": 0.00027778993426577636,
+        "max_pairwise_distance_change_bound": 0.0002827099669872882,
+        "bound_basis": "conservative finite-window calculation using the Rips distance distortion and L1 interval-integral bound; sampled checks are not a proof",
+        "max_observed_feature_l1": 0.0012186737731099129,
+        "max_calculated_bound": 0.016928711219014875,
+        "failures": []
       }
     ],
-    "bound_basis": "Correct partial-matching aggregate: matched and unmatched bars each contribute at most 2*delta_R, giving 2*delta_R*(|D|+|D_prime|-M) <= 4*N*delta_R = 8*N*sqrt(d)*epsilon. Per-window checks use the realized maximum coordinate perturbation; sampled checks are not a proof."
+    "bound_basis": "partial-matching aggregate: matched and unmatched bars each contribute at most 2*delta_R, giving 4*N*delta_R = 8*N*sqrt(d)*epsilon; sampled checks are not a proof"
   },
   "metrics_file": "D:\\projects\\final-research-stock-temp-new\\reports\\tda_validation_metrics.csv",
   "regime_metrics_file": "D:\\projects\\final-research-stock-temp-new\\reports\\tda_regime_metrics.csv",
@@ -2025,5 +2027,5 @@
   "feature_panel_file": "D:\\projects\\final-research-stock-temp-new\\data\\v2\\tda_fold_feature_panel.parquet",
   "test_partition_excluded_before_feature_generation": true,
   "test_partition_used": false,
-  "elapsed_seconds": 314.77
+  "elapsed_seconds": 513.73
 }

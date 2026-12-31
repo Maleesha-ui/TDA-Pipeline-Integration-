@@ -82,8 +82,15 @@ def run_news_collection_pipeline() -> Dict[str, Any]:
         c = a.get("event_category", "OTHER")
         cat_distribution[c] = cat_distribution.get(c, 0) + 1
         
+    cycle_articles = rss_articles + inst_articles
+    political_cats = {"GOVERNMENT_POLICY", "POLITICAL_ARREST", "ELECTION"}
+    new_relevant = sum(
+        1 for a in cycle_articles
+        if a.get("event_category") in political_cats
+    )
     summary = {
         "cycle_articles_retrieved": total_new,
+        "new_relevant_saved": new_relevant,
         "total_database_articles": len(all_db_articles),
         "category_distribution": cat_distribution,
         "active_sources_count": len([r for r in verification_records if r["Status"].startswith("Connected")]),

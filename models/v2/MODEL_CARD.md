@@ -1,7 +1,7 @@
 # Model Card: CSE NewsPredict v2 Champion (`Ensemble_XGBoost_HistGB`)
 
-- **Version**: 2.0.0 (`git=2eec963`, `config_hash=fd6b569a289b4944`)
-- **Run Date**: 2026-11-26T00:48:22
+- **Version**: 2.0.0 (`git=dfaa7e3`, `config_hash=7c70a7e5a5ded88e`)
+- **Run Date**: 2026-12-31T18:04:45
 - **Task**: Multi-horizon log-return regression and calibrated UP/DOWN probability forecasting across 20 liquid, event-sensitive CSE equities.
 - **Primary Horizon**: `h = 5` trading sessions (secondary: `h = 1, 21`).
 - **Training Data**: `2000-02-03` to `2023-12-31` (purged by `>= 21` sessions before `2024-01-01`).
